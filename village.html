@@ -2690,7 +2690,7 @@ void main(){ vec3 r=normalize(vR); float h=max(r.y,0.), day=1.-uNight, cl=1.-uFo
   gl_FragColor=vec4(c,1.); }`;
 Z.Walk = class {
   constructor(view) { this.v = view; this.active = 0; this.find = null; this.x = 0; this.z = 8; this.y = 0; this.yaw = PI; this.pit = 0; this.ty = PI; this.tp = 0; this.zm = 1; this.vx = 0; this.vz = 0; this.mx = 0; this.mz = 0; this.ph = 0; this.hold = 0; this.key = {}; const T3 = window.THREE, g = view.gfx, m = this.dome = new T3.Mesh(new T3.SphereGeometry(1, 32, 20), new T3.ShaderMaterial({ uniforms: g.U, vertexShader: SV, fragmentShader: SF, side: T3.BackSide, depthWrite: false })); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 900; m.visible = false; g.scene.add(m); }
-  free(x, z) { const n = this.v.W.x.nav, c = Z.Nav.cell; if (Math.abs(x) > 117 || Math.abs(z) > 117) return false; for (const [a, b] of [[.28, 0], [-.28, 0], [0, .28], [0, -.28]]) { const i = c(x + a, z + b); if (i < 0 || !n.pw[i]) return false; } return true; }
+  free(x, z) { const n = this.v.W.x.nav, c = Z.Nav.cell; if (Math.abs(x) > 117 || Math.abs(z) > 117) return false; for (const [a, b] of [[.28, 0], [-.28, 0], [0, .28], [0, -.28]]) { const i = c(x + a, z + b); if (i < 0 || !n.pw[i]) return false; } const F = this.v.town && this.v.town.folk; return !F || F.skirt.open(x, z, .3, 1); }
   near(x, z) { for (let r = 0; r < 26; r += .6) for (let k = 0; k < 14; k++) { const a = k / 14 * PI * 2, X = x + Math.sin(a) * r, Y = z + Math.cos(a) * r; if (this.free(X, Y)) return [X, Y]; } return [0, 8]; }
   /* 지금 보던 자리에서 내려선다. 너무 멀리서 보고 있었으면 마을 가운데에서 시작한다 */
   enter() {
@@ -3607,6 +3607,62 @@ Z.event = (W, k, x, z, o) => { const L = W.x.fx; L.push(Object.assign({ n: ++W.x
 })(window.Z = window.Z || {});
 </script>
 <script>
+/* skirt.js: 불과 세간을 비켜 걷기.
+   nav.js는 1미터 칸으로 큰 길을 찾는다. 여기서는 그 길을 다듬어 모닥불, 화덕, 통나무 의자, 장작, 항아리, 말리는 음식을 돌아가게 한다. */
+(function (Z) {
+'use strict';
+const PI = Math.PI, hyp = Math.hypot, cell = (x, z) => Z.Nav.cell(x, z), G = 4, CL = .24;
+/* 모양마다 차지하는 자리. r은 둥근 것, [가로 반, 세로 반]은 네모난 것, hard는 절대 밟지 않는 것 */
+const SIZE = { fire0: { r: 1.52, hard: 1 }, hearth: { r: .58, hard: 1 }, bed0: { r: 2.5, hard: 1 }, '분수 광장': { r: 3.95, hard: 1 }, pots0: { r: .7 }, block0: { r: .32 }, seat0: { b: [1.05, .22] }, bench0: { b: [.92, .3] }, wood0: { b: [.88, .42] }, mat0: { b: [.95, .65] }, hide0: { b: [.9, .1] }, line0: { b: [1.74, .1] }, line1: { b: [1.74, .1] }, jang: { b: [1.3, .7] } };
+Z.Skirt = class {
+  constructor(F) { this.F = F; this.at = -99; this.n = 0; this.L = []; this.g = new Map(); this.key = ''; this.fail = 0; }
+  /* 지금 놓여 있는 것을 다시 모은다 */
+  sync() {
+    const T = this.F.town, K = T.kit && T.kit.K; if (!K || this.F.tick - this.at < 8 && this.F.tick >= this.at) return; this.at = this.F.tick; const L = [], ft = T.X && T.X.on.get('분수 광장'), fk = ft && ft.q[0] ? ft.q[0].k : 0; let sum = 0;
+    for (const k of K.values()) { const s = k === fk ? SIZE['분수 광장'] : SIZE[k.key]; if (!s) continue; for (const q of k.L) { if (q.off) continue; const e = Array.isArray(q.s) ? q.s[0] : q.s || 1; L.push({ x: q.x, z: q.z, c: Math.cos(q.a), s: Math.sin(q.a), r: s.r ? s.r * e : 0, u: s.b ? s.b[0] * e : 0, v: s.b ? s.b[1] * e : 0, hard: s.hard || 0 }); sum += q.x * 3.1 + q.z * 7.7 + e; } }
+    const key = L.length + ':' + sum.toFixed(2); if (key === this.key) return; this.key = key; this.L = L; const g = this.g = new Map(); for (const o of L) { const R = (o.r || hyp(o.u, o.v)) + .6; o.R = R; for (let a = Math.floor((o.x - R) / G); a <= Math.floor((o.x + R) / G); a++) for (let b = Math.floor((o.z - R) / G); b <= Math.floor((o.z + R) / G); b++) { const i = a * 1000 + b; let l = g.get(i); if (!l) g.set(i, l = []); l.push(o); } }
+  }
+  /* 네모 안에 드는 것들 */
+  box(x0, z0, x1, z1) { const S = new Set(); for (let a = Math.floor(x0 / G); a <= Math.floor(x1 / G); a++) for (let b = Math.floor(z0 / G); b <= Math.floor(z1 / G); b++) { const l = this.g.get(a * 1000 + b); if (l) for (const o of l) S.add(o); } return [...S]; }
+  inside(o, x, z, m) { const dx = x - o.x, dz = z - o.z; if (o.r) return dx * dx + dz * dz < (o.r + m) * (o.r + m); return Math.abs(dx * o.c - dz * o.s) < o.u + m && Math.abs(dx * o.s + dz * o.c) < o.v + m; }
+  /* 사람이 설 수 있는 자리인가 */
+  open(x, z, m, hard) { this.sync(); const l = this.g.get(Math.floor(x / G) * 1000 + Math.floor(z / G)); if (l) for (const o of l) if ((!hard || o.hard) && this.inside(o, x, z, m === undefined ? .1 : m)) return false; return true; }
+  /* 두 점을 잇는 선이 닿는가: 들어가는 곳과 나오는 곳을 돌려준다 */
+  cut(o, ax, az, bx, bz) {
+    const dx = bx - ax, dz = bz - az, px = ax - o.x, pz = az - o.z; if (o.r) { const r = o.r + CL, a = dx * dx + dz * dz, b = px * dx + pz * dz, c = px * px + pz * pz - r * r, q = b * b - a * c; if (q <= 0 || a < 1e-9) return null; const s = Math.sqrt(q), t0 = (-b - s) / a, t1 = (-b + s) / a; return t1 <= 0 || t0 >= 1 ? null : [Math.max(0, t0), Math.min(1, t1)]; }
+    let t0 = 0, t1 = 1; for (const [p, d, h] of [[px * o.c - pz * o.s, dx * o.c - dz * o.s, o.u + CL], [px * o.s + pz * o.c, dx * o.s + dz * o.c, o.v + CL]]) { if (Math.abs(d) < 1e-9) { if (Math.abs(p) >= h) return null; continue; } let a = (-h - p) / d, b = (h - p) / d; if (a > b) { const t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 >= t1) return null; } return [t0, t1];
+  }
+  /* 물건 둘레의 돌아갈 점 */
+  ring(o, j) { const O = []; if (o.r) { const r = (o.r + CL + .05) / .924 + j; for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; O.push([o.x + Math.cos(a) * r, o.z + Math.sin(a) * r]); } } else { const u = o.u + CL + .05 + j, v = o.v + CL + .05 + j; for (const [p, q] of [[u, v], [-u, v], [-u, -v], [u, -v]]) O.push([o.x + p * o.c + q * o.s, o.z - p * o.s + q * o.c]); } return O; }
+  /* 벽이나 물로 막히지 않았나. 처음과 끝 둘레는 너그럽게 본다 */
+  wall(ax, az, bx, bz, E, near) { const pw = this.F.nav.pw, d = hyp(bx - ax, bz - az), n = Math.ceil(d / .4); for (let i = 1; i < n; i++) { const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n, c = cell(x, z); if (c >= 0 && pw[c]) continue; let k = 0; for (const e of E) if (hyp(x - e[0], z - e[1]) < (near || 1.1)) k = 1; if (!k) return true; } return false; }
+  /* 한 구간을 돌아가는 길로 바꾼다. 못 찾으면 null */
+  round(A, B, skip, j, E, tight) {
+    const m = 4, L = this.box(Math.min(A[0], B[0]) - m, Math.min(A[1], B[1]) - m, Math.max(A[0], B[0]) + m, Math.max(A[1], B[1]) + m).filter(o => !skip.has(o) && (!tight || o.hard)), V = [A, B]; for (const o of L) for (const q of this.ring(o, j)) { const c = cell(q[0], q[1]); if (c < 0 || !this.F.nav.pw[c] && !(tight && E.some(e => hyp(e[0] - q[0], e[1] - q[1]) < 2.6))) continue; let ok = 1; for (const w of L) if (w !== o && this.inside(w, q[0], q[1], CL + .01)) { ok = 0; break; } if (ok) V.push(q); }
+    const n = V.length, g = new Float32Array(n).fill(1e9), f = new Float32Array(n).fill(1e9), par = new Int32Array(n).fill(-1), done = new Uint8Array(n); g[0] = 0; f[0] = hyp(A[0] - B[0], A[1] - B[1]);
+    const see = (a, b) => { const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), z0 = Math.min(a[1], b[1]), z1 = Math.max(a[1], b[1]); for (const o of L) { if (o.x + o.R < x0 || o.x - o.R > x1 || o.z + o.R < z0 || o.z - o.R > z1) continue; const c = this.cut(o, a[0], a[1], b[0], b[1]); if (c && c[1] - c[0] > 1e-4) return false; } return !this.wall(a[0], a[1], b[0], b[1], E, tight ? 2.6 : 1.1); };
+    for (;;) { let i = -1, b = 1e9; for (let k = 0; k < n; k++) if (!done[k] && f[k] < b) { b = f[k]; i = k; } if (i < 0) return null; if (i === 1) break; done[i] = 1; for (let k = 1; k < n; k++) { if (done[k]) continue; const d = g[i] + hyp(V[i][0] - V[k][0], V[i][1] - V[k][1]); if (d >= g[k] || !see(V[i], V[k])) continue; g[k] = d; par[k] = i; f[k] = d + hyp(V[k][0] - B[0], V[k][1] - B[1]); } }
+    const O = []; for (let i = par[1]; i > 0; i = par[i]) O.push(V[i]); return O.reverse();
+  }
+  /* 구간 하나: 걸리는 것이 있으면 그 둘레만 고친다 */
+  seg(A, B, skip, j, E, O) {
+    let a = A; for (let g = 0; g < 8; g++) {
+      const d = hyp(B[0] - a[0], B[1] - a[1]); if (d < .05) break; const H = []; for (const o of this.box(Math.min(a[0], B[0]) - .5, Math.min(a[1], B[1]) - .5, Math.max(a[0], B[0]) + .5, Math.max(a[1], B[1]) + .5)) { if (skip.has(o)) continue; const c = this.cut(o, a[0], a[1], B[0], B[1]); if (c && (c[1] - c[0]) * d > .01) H.push(c); } if (!H.length) break; H.sort((p, q) => p[0] - q[0]);
+      let e = H[0][1]; for (const h of H) if ((h[0] - e) * d < 2.5) e = Math.max(e, h[1]); const at = t => [a[0] + (B[0] - a[0]) * t, a[1] + (B[1] - a[1]) * t], t0 = Math.max(0, H[0][0] - 2.4 / d), t1 = e + 1.2 / d, S = t0 > 0 ? at(t0) : a, D = t1 < 1 ? at(t1) : B; const R = this.round(S, D, skip, j, E) || j && this.round(S, D, skip, 0, E) || this.round(S, D, skip, 0, E.concat([S, D]), 1); if (!R) { this.fail++; return false; } if (S !== a) O.push(S); for (const q of R) O.push(q); if (D === B) break; O.push(D); a = D;
+    } O.push(B); return true;
+  }
+  /* 점이 물건 속에 있으면 가장 가까운 밖으로 */
+  out(q, hard) { for (let k = 0; k < 3; k++) { let m = 0; for (const o of this.box(q[0], q[1], q[0], q[1])) { if (hard && !o.hard || !this.inside(o, q[0], q[1], CL)) continue; let b = null, bd = 1e9; for (const p of this.ring(o, 0)) { const d = hyp(p[0] - q[0], p[1] - q[1]), c = cell(p[0], p[1]); if (d < bd && c >= 0 && this.F.nav.pw[c]) { bd = d; b = p; } } if (b) { q = b; m = 1; } } if (!m) break; } return q; }
+  /* 걸어갈 길 전체를 다듬는다 */
+  way(p, Q) {
+    this.sync(); if (!this.L.length || !Q.length) return Q; const s = this.out([p.x, p.z], 1); if (s[0] !== p.x || s[1] !== p.z) { p.x = s[0]; p.z = s[1]; }
+    const F = this.F, D = this.out(Q[Q.length - 1], 1), skip = new Set(); for (const q of [s, D]) for (const o of this.box(q[0], q[1], q[0], q[1])) if (!o.hard && this.inside(o, q[0], q[1], CL + .01)) skip.add(o); const E = [s, D]; let M = Q.slice(0, -1).map(q => this.out(q)); /* 벽이나 물을 지나는 구간은 그 구간만 길을 다시 찾는다 */ { const N = []; let a = s; for (const b of M.concat([D])) { if (this.wall(a[0], a[1], b[0], b[1], E) && (this.mt !== F.tick || this.mn < 2)) { if (this.mt !== F.tick) { this.mt = F.tick; this.mn = 0; } this.mn++; const w = F.nav.path(a[0], a[1], b[0], b[1]); if (w) for (const q of w.slice(0, -1)) N.push(this.out(q)); } N.push(b); a = b; } N.pop(); M = N; } const j = (p.id * 7 % 10) * .035, city = this.F.town.seatK > 1;
+    /* 마당 한가운데에서는 불 옆까지 갔다가 돌아서지 않고 제 자리로 바로 간다 */ const W = city ? M : M.filter(q => hyp(q[0], q[1]) > 8.5); for (const P of W.length < M.length ? [W, M] : [M]) { const O = []; let a = s, ok = 1; for (const b of P.concat([D])) { if (!this.seg(a, b, skip, j, E, O)) { ok = 0; if (P !== M) break; O.push(b); } else if (P !== M && hyp(a[0], a[1]) < 24 && this.wall(a[0], a[1], b[0], b[1], E)) { ok = 0; break; } a = b; } if (ok || P === M) return O; } return Q;
+  }
+};
+})(window.Z = window.Z || {});
+</script>
+<script>
 /* folk.js: 주민의 하루. 밭 갈고, 물 긷고, 나무하고, 집 짓고, 불가에서 쉬고, 밤이면 집에 들어간다. 몇 명이 무엇을 하는지는 state.json의 split을 따른다. */
 (function (Z) {
 'use strict';
@@ -3630,10 +3686,10 @@ class Hub {
 const DN = [1, -1, N, -N, N + 1, N - 1, -N + 1, -N - 1], DA = [0, 0, 0, 0, 1, -1, 1, -1], DB = [0, 0, 0, 0, N, N, -N, -N];
 
 Z.Folk = class {
-  constructor(W, town) { this.W = W; this.M = W.x.M; this.nav = W.x.nav; this.town = town; this.H = new Map(); this.names = []; this.tick = 0; this.acc = 0; this.count = 0; this.real = 0; this.spent = 0; this.gate = []; this.split = { live: .6, gather: .2, build: .05, rest: .15 }; this.clap = null; this.party = 0; town.folk = this; this.wild = Z.Wild ? new Z.Wild(this) : null; }
+  constructor(W, town) { this.W = W; this.M = W.x.M; this.nav = W.x.nav; this.town = town; this.H = new Map(); this.names = []; this.tick = 0; this.acc = 0; this.count = 0; this.real = 0; this.spent = 0; this.gate = []; this.split = { live: .6, gather: .2, build: .05, rest: .15 }; this.clap = null; this.party = 0; town.folk = this; this.skirt = new Z.Skirt(this); this.wild = Z.Wild ? new Z.Wild(this) : null; }
   hub(key, x, z, r) { let h = this.H.get(key); if (!h || Math.abs(h.x - x) + Math.abs(h.z - z) > 1) this.H.set(key, h = new Hub(this, key, x, z, r)); return h; }
   near(x, z, D) { const c = Math.floor(x + HALF), r = Math.floor(z + HALF); for (let R0 = 0; R0 < 5; R0++) { let b = -1, bd = INF; for (let y = r - R0; y <= r + R0; y++) for (let q = c - R0; q <= c + R0; q++) { if (Math.max(Math.abs(y - r), Math.abs(q - c)) !== R0 || q < 0 || y < 0 || q >= N || y >= N) continue; const i = y * N + q; if (D[i] < bd) { bd = D[i]; b = i; } } if (b >= 0) return b; } return -1; }
-  free(x, z) { const i = cell(x, z); return i >= 0 && this.nav.pw[i] > 0; }
+  free(x, z) { const i = cell(x, z); return i >= 0 && this.nav.pw[i] > 0 && this.skirt.open(x, z); }
   spot(x, z, r0, r1) { for (let i = 0; i < 14; i++) { const a = R() * PI * 2, d = rr(r0, r1), X = x + Math.sin(a) * d, Y = z + Math.cos(a) * d; if (this.free(X, Y)) return [X, Y]; } return [x, z]; }
   /* 다른 사람이 이미 갈 자리와 겹치지 않는 곳을 고른다 */
   taken(p, x, z, r) { for (const q of this.W.P) { if (q === p || !q.do || q.st === 'in') continue; const D = q.do, E = D.then; if (Math.abs(D.x - x) < r && Math.abs(D.z - z) < r && !D.home || E && Math.abs(E.x - x) < r && Math.abs(E.z - z) < r) return 1; } return 0; }
@@ -3730,7 +3786,7 @@ Z.Folk = class {
 
   /* ───── 걷기 ───── */
   /* 길 찾기는 한 번에 몰리지 않게 나눈다. 해 질 녘에는 모두 집으로 가므로 시간이 남는 만큼 더 찾는다 */
-  room() { return this.spent < 2 || this.spent < 14 && performance.now() - this.t0 < 2.5; }
+  room() { return this.spent < (this.hour > 17.5 && this.hour < 22 ? 7 : 2) || this.spent < 14 && performance.now() - this.t0 < 2.5; }
   route(p, D) {
     let P = null; const at = this.door(p), atHome = hyp(p.x - at[0], p.z - at[1]) < 2.6; if (hyp(p.x - D.x, p.z - D.z) < 14 && this.nav.straight(p.x, p.z, D.x, D.z, 1)) P = [[D.x, D.z]];
     else if (D.home) { const h = D.from; P = null; if (h && hyp(p.x - h.x, p.z - h.z) < 16) { const w = p.home && h.homeway(p.home); if (w) P = w.slice().reverse(); } if (!P) { if (this.room()) { this.spent++; const w = this.nav.path(p.x, p.z, D.x, D.z); P = w && w.slice(); } else return false; } }
@@ -3738,7 +3794,7 @@ Z.Folk = class {
     if (!P) { P = []; p.lost = (p.lost || 0) + 1; } /* 짐꾼은 줄을 넓게 서고, 끝에서는 한 점에 모이지 않고 제 자리로 곧장 간다 */ if (D.hub && P.length > 2) while (P.length > 2 && hyp(P[P.length - 2][0] - D.x, P[P.length - 2][1] - D.z) < 26 && this.nav.straight(P[P.length - 2][0], P[P.length - 2][1], D.x, D.z, 1)) P.pop(); const o = (hs(p.id, 31) - .5) * (D.lane || 1.7), Q = []; for (let i = 0; i < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = hyp(dx, dz) || 1, x = P[i][0] - dz / l * o, z = P[i][1] + dx / l * o; Q.push(this.free(x, z) ? [x, z] : P[i]); } Q.push([D.x, D.z]); p.path = Q; p.pi = 0; return true;
   }
   walk(p, dt) {
-    const Q = p.path; if (!Q || p.pi >= Q.length) { p.v = 0; return true; } let left = p.sp * dt; p.v = p.sp; while (left > 0 && p.pi < Q.length) { const q = Q[p.pi], dx = q[0] - p.x, dz = q[1] - p.z, d = hyp(dx, dz); if (d < .02) { p.pi++; continue; } const s = Math.min(d, left); p.x += dx / d * s; p.z += dz / d * s; p.a = Math.atan2(dx, dz); left -= s; if (s >= d - .001) p.pi++; } if (p.pi >= Q.length) { p.v = 0; return true; } return false;
+    /* 새 길은 걷기 전에 한 번 다듬어 불과 세간을 비켜 가게 한다 */ if (p.path && p.path !== p.skd) { p.path = p.skd = this.skirt.way(p, p.path.slice(p.pi || 0)); p.pi = 0; } const Q = p.path; if (!Q || p.pi >= Q.length) { p.v = 0; return true; } let left = p.sp * dt; p.v = p.sp; while (left > 0 && p.pi < Q.length) { const q = Q[p.pi], dx = q[0] - p.x, dz = q[1] - p.z, d = hyp(dx, dz); if (d < .02) { p.pi++; continue; } const s = Math.min(d, left); p.x += dx / d * s; p.z += dz / d * s; p.a = Math.atan2(dx, dz); left -= s; if (s >= d - .001) p.pi++; } if (p.pi >= Q.length) { p.v = 0; return true; } return false;
   }
   face(p, D) { if (D.a !== undefined) p.a = D.a; else if (D.fx !== undefined) p.a = Math.atan2(D.fx - p.x, D.fz - p.z); }
   begin(p, D) { if (this.town.seatK > 1 && D.hub && D.hub.key === 'fire' && D.x !== undefined) { const k = Math.round(Math.atan2(D.x, D.z) / (PI / 4)), a = k * PI / 4; D.hub = this.hub('rim' + (k + 8) % 8, Math.sin(a) * 7.6, Math.cos(a) * 7.6); } p.do = D; p.job = D.job || ''; p.say2 = D.say; p.jige = D.jige || 0; p.dong = D.dong || 0; p.load = D.load || 'sack'; p.tool = D.tool || null; p.bk = D.bk || ''; p.yo = 0; p.b = -1; p.sp = (D.run ? 2.6 : D.slow ? 1.05 : 1.45) * (p.age < 12 ? .92 : p.age > 65 ? .78 : 1) * (D.sleep ? 1.3 : 1) * (.9 + p.w * .22); p.gait = D.walk ? D.walk : D.run ? 'run' : 'walk'; p.pose = p.gait; p.st = 'go'; p.path = null; p.T = 0; /* 이미 그 자리에 있으면 일어섰다 앉지 않는다 */ if (D.stay || D.x !== undefined && !D.sleep && !D.direct && hyp(p.x - D.x, p.z - D.z) < .2) this.act(p); }
