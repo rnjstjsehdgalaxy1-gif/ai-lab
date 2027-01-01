@@ -34,7 +34,10 @@ dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #nRail{grid-column:1/3;height:8px;border-radius:4px;background:rgba(251,245,230,.16);margin:8px 0;overflow:hidden}
 #nBar{display:block;height:100%;width:0;background:var(--gold);transition:width .8s}
 #nLack{grid-column:1/3;font-size:18px;line-height:1.4;word-break:keep-all}
-#vHome{margin-top:8px;font-size:17px;color:var(--dim);word-break:keep-all}
+#life{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+#life div{justify-content:flex-start;gap:14px}
+#life dt{flex:none;font-size:17px;color:var(--dim)}
+#life dd{font-size:17px;font-weight:600;line-height:1.5;word-break:keep-all}
 #rule,#stale{margin-top:8px;font-size:13px;line-height:1.4;color:#c3b796;word-break:keep-all}
 #stale{color:var(--gold)}
 #plus{position:fixed;left:440px;top:40px;font-size:30px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(20,16,8,.8);opacity:0;pointer-events:none}
@@ -61,21 +64,28 @@ dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #waitSay{font-size:20px;color:var(--dim);word-break:keep-all}
 #rail{width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(251,245,230,.16);overflow:hidden}
 #bar{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-body.bare #panel,body.bare #views,body.bare #ratio,body.bare #plus,body.bare #news,body.bare #tags,body.bare #card{display:none!important}
+#show{display:none;position:fixed;right:18px;bottom:18px;padding:10px 15px;font-size:16px;font-weight:700;background:rgba(34,29,20,.62);border-radius:9px}
+body.bare:not(.clean) #show{display:block}
+#stick{display:none;position:fixed;left:22px;bottom:calc(92px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(34,29,20,.38);border:2px solid rgba(251,245,230,.42);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(251,245,230,.72)}
+@media (pointer:coarse){body.walk:not(.clean) #stick{display:block}}
+#tip{position:fixed;left:50%;top:16%;transform:translateX(-50%);padding:11px 18px;font-size:19px;font-weight:700;background:var(--bg);border-radius:10px;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;word-break:keep-all;max-width:calc(100vw - 28px)}
+#tip.on{opacity:1}
+body.bare #tip,body.bare #panel,body.bare #views,body.bare #ratio,body.bare #plus,body.bare #news,body.bare #tags,body.bare #card{display:none!important}
 #fold{display:none}
 @media (max-width:760px){
 #fold{display:block;pointer-events:auto;font:inherit;font-size:13px;color:inherit;background:none;border:0;border-top:1px solid rgba(255,255,255,.16);width:100%;margin-top:7px;padding:8px 0 3px;cursor:pointer}
-#panel.fold #vil,#panel.fold #nextBox,#panel.fold #vHome,#panel.fold #rule{display:none}
+#panel.fold #vil,#panel.fold #nextBox,#panel.fold #life,#panel.fold #rule{display:none}
 #panel{left:10px;top:calc(10px + env(safe-area-inset-top));width:min(252px,64vw);padding:11px 13px 9px;border-radius:10px}
 #yt dt{font-size:14px}#yt dd{font-size:20px}#vil{margin-top:5px;padding-top:5px}#vil dt{font-size:13px}#vil dd{font-size:15px}
-#nextBox{margin-top:5px;padding-top:6px}#nName{font-size:16px}#nPct{font-size:14px}#nRail{height:6px;margin:5px 0}#nLack{font-size:14px}#vHome{font-size:13px;margin-top:4px}#rule,#stale{font-size:11px;margin-top:4px}
+#nextBox{margin-top:5px;padding-top:6px}#nName{font-size:16px}#nPct{font-size:14px}#nRail{height:6px;margin:5px 0}#nLack{font-size:14px}#life{margin-top:5px;padding-top:4px}#life div{gap:9px}#life dt,#life dd{font-size:13px;line-height:1.45}#rule,#stale{font-size:11px;margin-top:4px}
 #tags span{font-size:13px}#plus{left:14px;top:auto;bottom:92px;font-size:22px}#news{font-size:26px;top:42%}
 #ratio{right:10px;top:auto;bottom:calc(78px + env(safe-area-inset-bottom));font-size:14px;padding:6px 10px}
-#views{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}#views button{font-size:15px;padding:9px 11px}
+#views{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}#views button{font-size:14px;padding:9px 8px}
+#show{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:15px}#tip{top:auto;bottom:calc(232px + env(safe-area-inset-bottom));font-size:15px;width:max-content}
 #card{left:10px;right:10px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));padding:12px 14px}#card h2{font-size:21px}#card dt{font-size:14px}#card dd{font-size:15px}
 }
-@media (prefers-reduced-motion:reduce){#plus.go{animation:none;opacity:1}#nBar,#bar,#news{transition:none}}
-</style>
+@media (prefers-reduced-motion:reduce){#plus.go{animation:none;opacity:1}#nBar,#bar,#news{transition:none}}</style>
 </head>
 <body>
 <canvas id="world" tabindex="0" aria-label="구독자 마을 화면. 끌어서 옮기고, 바퀴나 두 손가락으로 확대해요."></canvas>
@@ -91,7 +101,7 @@ body.bare #panel,body.bare #views,body.bare #ratio,body.bare #plus,body.bare #ne
     <div><dt>발전 단계</dt><dd id="vEra"></dd></div>
   </dl>
   <div id="nextBox"><p id="nName"></p><p id="nPct"></p><div id="nRail"><i id="nBar"></i></div><p id="nLack"></p></div>
-  <p id="vHome"></p>
+  <dl id="life"><div><dt>옷</dt><dd id="vWear"></dd></div><div><dt>밥</dt><dd id="vFood"></dd></div><div><dt>집</dt><dd id="vHome"></dd></div></dl>
   <p id="rule">자원과 발전 단계는 마을 규칙으로 계산한 값이며 유튜브 통계가 아닙니다</p>
   <p id="stale" hidden></p>
   <button id="fold" aria-expanded="true">접기</button>
@@ -108,8 +118,11 @@ body.bare #panel,body.bare #views,body.bare #ratio,body.bare #plus,body.bare #ne
 </section>
 
 <nav id="views" aria-label="보기">
-  <button data-v="near" aria-pressed="false">가까이</button><button data-v="all" aria-pressed="false">마을 전체</button><button data-v="follow" aria-pressed="false">따라가기</button><button id="hide" aria-label="글자와 단추 숨기기">글자 숨기기</button>
+  <button data-v="near" aria-pressed="false">가까이</button><button data-v="all" aria-pressed="false">마을 전체</button><button data-v="follow" aria-pressed="false">따라가기</button><button data-v="walk" aria-pressed="false">직접 걷기</button><button id="hide" aria-label="글자와 단추 숨기기">글자 숨기기</button>
 </nav>
+<button id="show">글자 보이기</button>
+<div id="stick" aria-hidden="true"><i id="knob"></i></div>
+<p id="tip" role="status"></p>
 <span id="clock" hidden></span>
 
 <div id="wait"><h1>구독자 마을</h1><p id="waitSay">마을로 가고 있어요</p><div id="rail"><i id="bar"></i></div></div>
@@ -141,7 +154,6 @@ Z.LAY = { COL, ROW, cell, big, small, ROADS, plaza: 20,
   work: { well: P(13.5, -13, 0, 4, 4), store: P(52, -13, 0, 16, 9), field: P(0, 92, 0, 0, 0), fence: P(0, 72, 0, 0, 0), watch: P(44, -106, 0, 6, 6), mill: P(80.6, -26, 0, 9, 8), smith: P(26.5, 13, 0, 10, 9), seodang: P(-52, -20, 0, 17, 12), bridge: P(92, 0, 0, 14, 7), market: P(-52, 13, 0, 24, 12), gwana: P(-20, -27, 0, 24, 13), stone: P(0, 0, 0, 0, 0), yakbang: P(52, 13, 0, 15, 10), station: P(-101, 14, 0, 9, 18), office: P(26.5, 13, 0, 12, 13), subway: P(-14.5, -14, 0, 6, 3.4), tower: P(20, -47, 0, 20, 13) },
   hash: h };
 })(typeof window !== 'undefined' ? (window.Z = window.Z || {}) : (globalThis.Z = globalThis.Z || {}));
-
 </script>
 <script>
 /* map.js: 마을이 들어설 땅. 숲, 강, 들, 언덕을 놓는다.
@@ -234,7 +246,6 @@ function clearArea(M, c0, r0, c1, r1) { const inn = (x, z) => x + HALF >= c0 && 
 Z.N = N; Z.HALF = HALF; Z.TT = T; Z.PROP = PROP; Z.cellOf = cellOf; Z.cellX = X; Z.stamp = stamp; Z.clearArea = clearArea; Z.addProp = prop; Z.addFence = fence; Z.addRing = ring; Z.PLACES = { village }; Z.makeMap = (place, seed) => Z.PLACES[place](seed);
 if (typeof module !== 'undefined') module.exports = Z;
 })(typeof window !== 'undefined' ? (window.Z = window.Z || {}) : (globalThis.Z = globalThis.Z || {}));
-
 </script>
 <script>
 /* nav.js: 길 찾기. 마을은 240x240 칸.
@@ -272,7 +283,6 @@ P.straight = function (x0, z0, x1, z1, tight) { // 곧장 걸어갈 수 있나
 Nav.cell = cell; Nav.cx = cx; Nav.cz = cz; Nav.DX = DX; Nav.DZ = DZ; Z.Nav = Nav;
 if (typeof module !== 'undefined') module.exports = Z;
 })(typeof window !== 'undefined' ? (window.Z = window.Z || {}) : (globalThis.Z = globalThis.Z || {}));
-
 </script>
 <script>
 /* gfx.js: 그리는 장치. 햇빛 그림자, 밤 불빛, 구석 그늘, 번짐, 색 보정까지 한 장의 화면으로 합친다.
@@ -540,7 +550,6 @@ Z.Gfx = class {
   }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* tex.js: 벽, 바닥, 지붕, 흙의 결을 만든다. 그림 파일을 쓰지 않고 셰이더로 구워 낸다.
@@ -653,7 +662,6 @@ Z.bakeLeaves = function (gfx, S) {
   const t = new T3.DataTexture(new Uint8Array(d.buffer), W, H, T3.RGBAFormat, T3.UnsignedByteType); t.flipY = false; t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; gfx.leaves = t; return t;
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* ground.js: 땅. 칸마다 정해진 흙, 풀, 도로, 보도를 결로 섞어 그리고, 강과 다리, 길바닥 선, 밭과 오솔길을 얹는다. */
@@ -801,7 +809,6 @@ Z.Ground = class {
   drop() { this.unfloe(); for (const m of this.list) this.g.drop(m); this.ty.dispose(); this.axT.dispose(); this.trT.dispose(); }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* items.js: 집 안 살림과 옥상 물건. 의자, 책장, 냉장고, 이불, 물탱크, 장독까지 하나씩 깎는다.
@@ -913,7 +920,6 @@ const I = {
 Z.item = (g, q, o) => { const f = I[q.t]; if (f) f(g, q, o || {}); };
 Z.itemTypes = Object.keys(I);
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* veh.js: 탈것. 승용차부터 전차, 헬기까지 옆모습 선에서 차체를 세우고 창, 등, 바퀴를 붙인다. 앞은 +z.
@@ -993,7 +999,6 @@ const V = {
 Z.vehicle = (g, k, o) => { const s = g.s; V[k](g, o || {}); g.s = s; };
 Z.vehKinds = Object.keys(V);
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* props.js: 바깥에 놓인 것들. 전봇대, 가로등, 드럼통, 모래주머니, 천막, 놀이터, 무너진 벽 더미와
@@ -1177,7 +1182,6 @@ Z.Props = class {
   drop() { for (const q of this.G.values()) q.drop(); for (const q of this.sc) q.drop(); this.g.drop(this.wm); }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* flora.js: 나무, 덤불, 풀, 밭작물. 잎은 그림판의 잎 뭉치를 여러 장 겹쳐 붙이고 바람에 흔들리게 한다.
@@ -1323,7 +1327,6 @@ Z.Flora = class {
   drop() { for (const q of this.G.values()) { q.near.drop(); if (q.wood) q.wood.drop(); } for (const m of this.gI) this.g.drop(m); this.gc0.forEach((v, i) => this.gd.U.uGC.value[i].copy(v)); }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* pose.js: 몸짓. 손과 발이 있을 자리, 허리와 고개의 기울기만 정하면 뼈대(body.js)가 관절을 구부린다.
@@ -1454,6 +1457,18 @@ const P = Z.POSE = {
   pour(t, b) { stand(t, b); spn(.16); hed(.35); rh(.08, 1.1, .36, .6); tl(-.8, .5, .1); lh(.05, 1.0, .4, .6); },
   search(t, b) { const s = wob(t * 2.4, b.h * 9); if (b.k % 2) { squatB(t, b, .1); lh(.12 + s * .1, .3 + s * .08, .45, .5); rh(.12 + s * .1, .34 - s * .1, .44, .5); hed(.25, s * .3); return; } stand(t, b); hip(.82, .3, -.12); spn(.42, s * .16, 0); hed(.25, s * .3, 0); lh(.14 + s * .12, .72 + s * .12, .48, .5); rh(.14 - s * .12, .74 - s * .12, .48, .5); },
   hide(t, b) { const s = sin(t * 17 + b.h * 9) * .004; if (b.k % 3 === 1) { hip(.13, -.1, -.1); spn(.55 + s, 0, 0); hed(.45); lf(.1, .08, .33, 0, .1); rf(.1, .08, .3, 0, .1); lh(-.03, .42, .34, .9); rh(-.03, .38, .35, .9); return; } squatB(t, b, .35); hed(.5); both(.08, .8 + s, .22, 1.3); },
+
+  /* 사냥과 밥. 활은 왼손에 들고 몸을 옆으로 튼다 */
+  draw(t, b) { stand(t, b); const u = sm(.1, .8, b.tt), w = sin(t * 1.3 + b.h * 9) * .006; hip(.92, .03, 0, -.85); spn(.02, -.1, 0); hed(0, .8, .04); lf(.10, .08, .24, 0, .1); rf(.13, .08, -.20, .05, .7); lh(.02, 1.42 + w, .60, .15); rh(mix(-.02, .05, u), 1.44 + w, mix(.42, .08, u), 1.25); J[34] = 1; tl(0, 1, 0); },
+  loose(t, b) { stand(t, b); const u = sm(0, .25, b.tt), v = sm(.5, 1, b.tt); hip(.92, .03, 0, -.85); spn(.02, -.1, 0); hed(0, .8, 0); lf(.10, .08, .24, 0, .1); rf(.13, .08, -.20, .05, .7); lh(.02, mix(1.42, 1.2, v), mix(.60, .5, v), .2); rh(mix(.05, .22, u), mix(1.44, 1.36, u), mix(.08, -.14, u), 1); J[34] = 1; tl(0, 1, 0); },
+  aimsp(t, b) { stand(t, b); const u = sm(0, .6, b.tt), w = sin(t * 2 + b.h * 7) * .008; hip(.9, -.03 * u, 0, .3); spn(-.06 * u, .2, 0); hed(0, -.4, 0); lf(.12, .08, .28, 0, .2); rf(.15, .08, -.24, .15, .5); rh(mix(.22, .20, u), mix(1.1, 1.60, u) + w, mix(.2, -.16, u), .8); lh(.12, mix(1, 1.36, u), .46, .3); tl(0, .07, 1); },
+  cast(t, b) { stand(t, b); const u = sm(0, .22, b.tt), v = sm(.5, 1, b.tt); hip(mix(.9, .86, u), mix(-.03, .18, u), .04, mix(.3, -.35, u)); spn(mix(-.06, .28, u) * (1 - v * .6), mix(.2, -.3, u), 0); hed(-.1, .2, 0); lf(.12, .08, .28, 0, .3); rf(.14, .1, -.26, .5, .2); rh(mix(.20, -.05, u), mix(1.60, 1.12, u), mix(-.16, .56, u), .5); lh(.24, 1, mix(.46, -.04, u), .3); },
+  roast(t, b) { squatB(t, b, .04); rh(.06, .50 + sin(t * .7 + b.h * 5) * .02, .44, .6); lh(.12, .44, .40, .6); tl(0, .22, 1, sin(t * .5 + b.h * 9) * 1.4); hed(.06, sin(t * .35 + b.h * 7) * .3, 0); },
+  meal(t, b) { const h = seat(t, b, .1), y = b.yo > .2 ? h + .36 : .52, u = sm(.45, .62, fr(t * .3 + b.h)) - sm(.82, .98, fr(t * .3 + b.h)); lh(.09, y, .28, .5); car(.05, y + .04, .31); rh(mix(.0, .075, u), y + mix(.11, .33, u), mix(.32, .2, u), .7); tl(mix(.35, .62, u), mix(-.75, .16, u), mix(.35, -.62, u)); hed(mix(.36, .12, u), sin(t * .33 + b.h * 7) * .22 * (1 - u), 0); },
+  gnaw(t, b) { const h = seat(t, b, .08), y = b.yo > .2 ? h + .3 : .46, u = sm(.35, .55, fr(t * .26 + b.h)) - sm(.8, .97, fr(t * .26 + b.h)); lh(.12, y - .12, .26, .8); rh(mix(.10, .13, u), y + mix(.02, .34, u), mix(.32, .24, u), .7); tl(mix(.5, .95, u), .25, mix(.7, -.05, u)); hed(mix(.1, .05, u) + u * sin(t * 9) * .03, sin(t * .4 + b.h * 7) * .3 * (1 - u), 0); },
+  scrape(t, b) { stand(t, b); const s = sin(t * 3.2 + b.h * 6); hip(.92, .10, -.03); spn(.16 - s * .04, 0, 0); hed(.16, 0, 0); rh(.08, 1.16 + s * .18, .46, .6); lh(.24, 1.22, .44, .5); tl(-.9, .1, .3); },
+  hang(t, b) { stand(t, b); const s = sin(t * 1.1 + b.h * 7); spn(-.05, s * .1, 0); hed(-.35, s * .2, 0); lh(.20, 1.66 + s * .04, .30, .3); rh(.20, 1.66 - s * .04, .30, .3); },
+  angle(t, b) { const u = fr(t * .07 + b.h), k = sm(.86, .9, u) - sm(.93, .99, u); if (b.k % 3) { seat(t, b, .04); two(.06, .42 + k * .14, .26, 0, .42 + k * .5, 1, .24, .6); } else { stand(t, b); two(.08, 1.0 + k * .12, .26, 0, .38 + k * .5, 1, .24, .5); } hed(.18 - k * .2, sin(t * .25 + b.h * 6) * .15, 0); },
   climb(t, b) { const u = t * 1.15 + b.h, c = sin(u * 2 * PI); hip(.86, .06, -.06, 0, c * .05); spn(.05); hed(-.35); lh(.17, 1.5 + c * .17, .3, .5); rh(.17, 1.5 - c * .17, .3, .5); lf(.12, .28 - c * .16, .2, .1, .3); rf(.12, .28 + c * .16, .2, .1, .3); },
   ride(t, b) { const y = b.yo; b.yo = .42; const h = seat(t, b, .02); b.yo = y; both(.15, h + .16, .3, .5); if (b.drv) both(.17, h + .36, .42, .5); hed(.02, sin(t * .4 + b.h * 8) * .3, 0); if (b.arm && b.arms && b.arms !== 6) { rh(.12, h + .3, .26, .5); lh(.0, h + .5, .24, .6); tl(.15, 1, .05); } },
   wave(t, b) { stand(t, b); const s = sin(t * 7 + b.h * 3); rh(.26 + s * .14, 1.84, .08, .2); tl(s * .3, 1, 0); hed(-.1); lh(.24, .84, .03); },
@@ -1471,7 +1486,6 @@ const P = Z.POSE = {
 Z.pose = (name, out, t, b) => { J = out; J[34] = 0; J[35] = 0; J[36] = 1; J[37] = .3; J[38] = 0; J[39] = 0; J[30] = 0; J[31] = -.3; J[32] = 1; J[33] = 0; (P[name] || P.idle)(t, b); return out; };
 Z.POSEN = N; Z.poseHash = hash;
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* rig.js: 사람 몸의 생김새. 살, 옷, 머리, 모자, 짐, 손에 드는 것을 조각조각 만들어 뼈대에 붙인다.
@@ -1677,7 +1691,6 @@ Z.PETS = {
   chick(r) { const g = G(); P(g, 'fix', L.cloth, '#e6c34a', .03).ball(0, .055, -.005, .034, .032, .040, 9, 6); r.solid(g, 0); const h = G(); P(h, 'fix', L.cloth, '#ecd062', .03).ball(0, .098, .022, .023, .022, .023, 8, 5); P(h, 'fix', L.paint, '#d08a2e', .3).rod([0, .096, .042], [0, .092, .056], .005, 4, 0, .001); r.solid(h, 3); for (const [b, x] of [[10, .013], [13, -.013]]) { const q = G(); P(q, 'fix', L.paint, '#d0923a', .2).rod([x, .03, 0], [x, 0, .004], .003, 4); r.solid(q, b); } },
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* fine.js: 가까이서 보는 사람. 얼굴의 굴곡과 눈꺼풀, 눈알, 입술, 귀, 손가락, 머리카락을 빚고,
@@ -1805,7 +1818,6 @@ else if(s==1&&(rg==4||rg==11)){ vec3 b=vB; float X=abs(b.x), sx=b.x<0.?-1.:1., p
   gl*=1.+.7*g2(X/.020,(b.y-1.600)/.060)*fr; wh+=(vn(b.xy*560.+b.zz*410.)-.5)*.00011*fine; }`;
 Z.FFE = `if(hK>0.){ vec3 V=normalize(uCam-vP), H=normalize(uSun+V), H2=normalize(vec3(0.,1.,0.)+V); float a=dot(hT,H), b=dot(hT,H2), s1=pow(max(0.,1.-a*a),70.), s2=pow(max(0.,1.-b*b),13.); vec3 ti=mix(vec3(1.),lin(vHr.rgb)*7.,.5); c+=(uSunC*sunlit(vP,N)*max(0.,dot(N,uSun)*.75+.25)*s1*.20+uSky*s2*.17*smoothstep(.02,.30,vU.y))*ti*hK; } if(int(vG+.5)==10){ vec3 V=normalize(uCam-vP), H=normalize(normalize(uSun*vec3(1.,.35,1.)+vec3(0.,.55,0.)+V*.55)+V); c+=(uSky*.9+uSunC*.35)*smoothstep(.985,.9965,dot(N,H))*(vI1.x>.5?.35:1.); }`;
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* hair.js: 가까이서 보는 머리카락과 수염. 머리 겉면을 따라 가닥 묶음을 한 다발씩 심는다.
@@ -1902,7 +1914,6 @@ F.beard = r => { const R = rr(91), B = [3, 3, 0]; r.set('hair', L.paint, .95, .0
   for (let k = 0; k < 4; k++) for (let i = 0; i < 25; i++) { const u = (i + R() * .8) / 25 * 2 - 1, f = u * 1.36, au = abs(u), y0 = mix(1.533, 1.588, pow(au, 1.8)) - k * .009 * (1 - au * .5) + (R() - .5) * .004, len = mix(.048, .018, sm(.25, 1, au)) * (.8 + R() * .4), P = []; if (k === 0 && au < .24) continue; for (let j = 0; j <= 6; j++) { const t = j / 6, y = y0 - len * t, s = at(f * (1 - .06 * t), max(1.500, y), .002 + .008 * sin(t * PI * .7) + k * .0014); const p = s[0]; if (y < 1.500) { p[1] = y; p[2] = p[2] * (1 - .02 * t) + .003; } P.push([p, s[1]]); } lock(r, P, .0070 * (.8 + R() * .4), { k: .88 + R() * .26, tip: .3, b: B, two: 1, root: .8 }); }
   for (const q of [1, -1]) for (let i = 0; i < 9; i++) { const u = i / 8, P = []; for (let j = 0; j <= 5; j++) { const t = j / 5, x = mix(.0015 + u * .015, .006 + u * .024, t), y = mix(1.5645 - u * .001, 1.5525 - u * .004 - .003 * R(), t), f = Math.asin(clamp(x / .0675, -1, 1)) * q; P.push(at(f, y, .0022 + .0034 * sin(t * PI * .8))); } lock(r, P, .0036, { k: .9 + R() * .22, tip: .35, b: B, two: 1, root: .85 }); } };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* cloth.js: 가까이서 보는 옷과 손, 신발. 천은 촘촘히 이어 팔꿈치와 무릎, 소매 끝, 허리에 진짜 주름을 잡고,
@@ -2074,7 +2085,6 @@ Z.moodD = b => { const F = b.fe; if (!F) return; F.fill(0, 0, 9); F[0] = 1; F[4]
 })(window.Z = window.Z || {});
 /* 나머지 옷과 모자는 같은 모양을 촘촘하게 다시 만든다 */
 (function (Z) { const F = Z.FINE, B = Z.BODY, { hi } = Z.CK; for (const k of ['boxbag', 'quilt', 'armband']) if (!F[k]) F[k] = hi(B[k]); })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* wear.js: 가까이서 보는 겉옷과 짐. 앞단과 지퍼, 주머니, 깃, 끈이 옷 주름을 따라 몸에 붙는다. */
@@ -2217,7 +2227,6 @@ F.phones = hi(r => { const A = []; for (let i = 0; i <= 24; i++) { const a = PI 
 F.mask = hi(r => { r.set('acc', L.cloth, 1, .04, 4); const y0 = 1.4860, y1 = 1.5865, S = (f, y, e) => { const p = skin(f, clamp(y, 1.489, 1.60)); const l = hypot(p[0], p[2]) || 1; return [p[0] + p[0] / l * e, y, p[2] + p[2] / l * e]; }; sheet(r, 40, 20, (u, v, i, j) => { const x = u * 2 - 1, a = x * 1.18, y = mix(y0 + .012 * sq(x), y1 - .015 * pow(abs(x), 1.6) + .002, v), ed = i === 0 || i === 40 || j === 0 || j === 20, pl = .0022 * R2(v * 3 + .1), c = exp(-sq(x / .30)); const p = S(a, y, ed ? .0016 : .0052 + .0070 * c * sin(PI * v) + pl * (1 - sq(x))); return p; }, { cen: () => [0, 1.54, -.02], wt: p => B3(), ul: .16, vl: .1, two: 1, cv: 30, k: (u, v) => v > .955 || v < .045 || u < .03 || u > .97 ? .86 : 1 }); r.set('fix', L.cloth, '#d8d4c8', .05, 4); two(q => { tubeAt(r, [S(q * 1.16, 1.572, .002), [q * .0775, 1.592, .014], [q * .0835, 1.616, -.010], [q * .0805, 1.600, -.026], [q * .0785, 1.575, -.018]], .0013, { n: 5, up: [0, 1, 0], wt: B3 }); tubeAt(r, [S(q * 1.16, 1.505, .002), [q * .0700, 1.538, .012], [q * .0785, 1.575, -.018]], .0013, { n: 5, up: [0, 1, 0], wt: B3 }); }); });
 for (const k of ['cap', 'hard', 'straw', 'beret', 'helmet', 'beanie', 'kerch', 'glass', 'shade', 'phones', 'mask']) if (!F[k]) throw new Error(k);
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* body.js: 살아 움직이는 몸. 사람과 짐승의 차림을 정하고 뼈대를 구부려 화면에 세운다. */
@@ -2273,7 +2282,7 @@ function limbL(q, J, at, b) {
   // 발: 발끝 방향은 골반과 무릎이 벌어진 만큼 돌아간다
   const yaw = Math.atan2(R0[6], R0[8]) * (abs(R0[7]) > .8 ? 0 : 1) + q * e * .75, pt = J[at + 3], fx = sin(yaw) * cos(pt), fy = -sin(pt), fz = cos(yaw) * cos(pt); let ux = abs(fy) < .8 ? 0 : vx, uy = abs(fy) < .8 ? 1 : vy, uz = abs(fy) < .8 ? 0 : vz; dt = ux * fx + uy * fy + uz * fz; ux -= dt * fx; uy -= dt * fy; uz -= dt * fz; const m = hypot(ux, uy, uz) || 1; ux /= m; uy /= m; uz /= m; frame(uy * fz - uz * fy, uz * fx - ux * fz, ux * fy - uy * fx, ux, uy, uz); emit(k + 2, LM, gx, gy, gz, b.sc.fw, b.sc.fw, b.sc.fw);
 }
-const TL = new Float64Array(9), AX = [[0, 0, 0], [0, 0, 0]], LONG = {}, GRIP = { pen: .80, spoon: .82, needle: .84, mic: .68, pail: .84, ladle: .78, arrow: .8, bat: .63, bow: .66, rice: .52, stone: .55, knife: .73, trowel: .72, wrench: .72 };
+const TL = new Float64Array(9), AX = [[0, 0, 0], [0, 0, 0]], LONG = {}, GRIP = { pen: .80, spoon: .82, needle: .84, mic: .68, pail: .84, ladle: .78, arrow: .8, bat: .63, bow: .66, rice: .52, bowd: .66, skew: .7, rod: .62, hareh: .84, fishh: .84, stone: .55, knife: .73, trowel: .72, wrench: .72 };
 function solve(J, b, row, tool, carry) {
   const S = b.sc; OUT_ = row; RS = S.h; RC = cos(b.a); RN = sin(b.a); RX = b.x; RY = b.y + b.gy; RZ = b.z; euler(R0, J[3], J[4], J[5]); emit(0, R0, J[0], J[1], J[2], S.hi, 1, S.hi); euler(TM, J[6] * .5, J[7] * .5, J[8] * .5); mul(R1, R0, TM); const x1 = J[0] + R0[3] * .11, y1 = J[1] + R0[4] * .11, z1 = J[2] + R0[5] * .11; emit(1, R1, x1, y1, z1, S.wa, 1, S.wa); mul(R2, R1, TM); const x2 = x1 + R1[3] * .16 - R1[6] * .005, y2 = y1 + R1[4] * .16 - R1[7] * .005, z2 = z1 + R1[5] * .16 - R1[8] * .005; b.cx = x2; b.cy = y2; b.cz = z2; emit(2, R2, x2, y2, z2, S.sh, 1, S.ch); euler(TM, J[9], J[10] + b.hy, J[11]); mul(RH, R2, TM); const x3 = x2 + R2[3] * .25 - R2[6] * .005, y3 = y2 + R2[4] * .25 - R2[7] * .005, z3 = z2 + R2[5] * .25 - R2[8] * .005; emit(3, RH, x3, y3, z3, S.hd, S.hd, S.hd); { const hx = x3 + RH[3] * .22, hy = y3 + RH[4] * .22, hz = z3 + RH[5] * .22; b.hx = RS * (RC * hx + RN * hz) + RX; b.hh = RS * hy + RY; b.hz = RS * (RC * hz - RN * hx) + RZ; } if (b.me) { const E = b.eye || (b.eye = new Float64Array(9)), u = .14 * S.hd, f = .078 * S.hd, lx = x3 + RH[3] * u + RH[6] * f, ly = y3 + RH[4] * u + RH[7] * f, lz = z3 + RH[5] * u + RH[8] * f; E[0] = RS * (RC * lx + RN * lz) + RX; E[1] = RS * ly + RY; E[2] = RS * (RC * lz - RN * lx) + RZ; E[3] = RC * RH[6] + RN * RH[8]; E[4] = RH[7]; E[5] = RC * RH[8] - RN * RH[6]; E[6] = RC * RH[3] + RN * RH[5]; E[7] = RH[4]; E[8] = RC * RH[5] - RN * RH[3]; }
   let t1 = null, t2 = null; b.g1 = b.g2 = 0; if (tool) { let a = J[30], c = J[31], d = J[32], l = hypot(a, c, d) || 1; a /= l; c /= l; d /= l; let ex = 0, ey = -d, ez = c; const m = c * c + d * d; if (m < .2) { ez += (.2 - m) * 4; } let t = ex * a + ey * c + ez * d; ex -= t * a; ey -= t * c; ez -= t * d; l = hypot(ex, ey, ez) || 1; ex /= l; ey /= l; ez /= l; let kx = c * ez - d * ey, ky = d * ex - a * ez, kz = a * ey - c * ex; if (J[33]) { const cr = cos(J[33]), sr = sin(J[33]), nx = ex * cr + kx * -sr, ny = ey * cr + ky * -sr, nz = ez * cr + kz * -sr; ex = nx; ey = ny; ez = nz; kx = c * ez - d * ey; ky = d * ex - a * ez; kz = a * ey - c * ex; } TL[0] = kx; TL[1] = ky; TL[2] = kz; TL[3] = a; TL[4] = c; TL[5] = d; TL[6] = ex; TL[7] = ey; TL[8] = ez;
@@ -2285,7 +2294,12 @@ function solve(J, b, row, tool, carry) {
 }
 /* 네 발 짐승 */
 function solvePet(b, row, W, t) {
-  OUT_ = row; RS = b.k2; RC = cos(b.a); RN = sin(b.a); RX = b.x; RY = b.y + b.gy; RZ = b.z; const go = b.v > .15, lie = b.pose === 'lie', sit = b.pose === 'sit', bird = b.kind === 'hen' || b.kind === 'chick', c = cos(b.ph * TAU), hgt = b.kind === 'dog' ? .39 : b.kind === 'cat' ? .215 : b.kind === 'hen' ? .19 : .055; const set = (i, p, r, x, y, z, w) => { euler(TM, p, w || 0, r || 0); const B = Z.PB[b.kind][i] || [0, 0, 0]; const sv = BIND[i]; BIND[i] = B; emit(i, TM, B[0] + (x || 0), B[1] + (y || 0), B[2] + (z || 0), 1, 1, 1); BIND[i] = sv; };
+  OUT_ = row; RS = b.k2; RC = cos(b.a); RN = sin(b.a); RX = b.x; RY = b.y + b.gy; RZ = b.z; const go = b.v > .15, lie = b.pose === 'lie', sit = b.pose === 'sit', bird = b.kind === 'hen' || b.kind === 'chick', c = cos(b.ph * TAU), hgt = b.kind === 'dog' ? .39 : b.kind === 'cat' ? .215 : b.kind === 'hen' ? .19 : b.kind === 'chick' ? .055 : (Z.BEAST[b.kind] || { h: .4 }).h, wild = Z.BEAST && Z.BEAST[b.kind]; const set = (i, p, r, x, y, z, w) => { euler(TM, p, w || 0, r || 0); const B = Z.PB[b.kind][i] || [0, 0, 0]; const sv = BIND[i]; BIND[i] = B; emit(i, TM, B[0] + (x || 0), B[1] + (y || 0), B[2] + (z || 0), 1, 1, 1); BIND[i] = sv; };
+  if (wild) { /* 들짐승: 풀 뜯기, 둘러보기, 걷기, 뛰기, 엎드려 쉬기, 쓰러지기 */
+    const run = b.v > 2.2, low = b.pose === 'down', lay = lie || low, to = go ? 0 : b.pose === 'graze' ? 1 : lay ? (low ? .9 : .12) : 0; b.gz = b.gz === undefined ? to : b.gz + (to - b.gz) * .07; b.ly = b.ly === undefined ? (lay ? 1 : 0) : b.ly + ((lay ? 1 : 0) - b.ly) * (low ? .2 : .06); const l = b.ly, D = -hgt * .66 * l, hop = go ? (run || wild.hop ? max(0, c) * hgt * (wild.hop ? .9 : .22) : abs(c) * hgt * .03) : 0, rock = go && (run || wild.hop) ? sin(b.ph * TAU) * .13 : 0, rl = low ? l * .5 : 0;
+    set(0, rock, rl, 0, D + hop, 0); set(3, b.gz * wild.g + (run ? .35 : 0) + rock - (b.pose === 'look' ? .08 : 0) + (b.gz > .8 && !lay ? sin(t * 2.3 + b.h * 9) * .05 : 0), rl, 0, D + hop - b.gz * hgt * .13 * (1 - l), 0, go ? 0 : sin(t * (b.pose === 'look' ? 1.3 : .5) + b.h * 7) * (b.pose === 'look' ? .7 : .22) * (1 - l));
+    const A = go ? (run ? .85 : .42) : 0, s = sin(b.ph * TAU), q = l * 1.45; if (run || go && wild.hop) { set(4, -s * A - q, 0, 0, D + hop, 0); set(7, -s * A * .9 - q + .1, 0, 0, D + hop, 0); set(10, s * A - q, 0, 0, D + hop, 0); set(13, s * A * .9 - q - .1, 0, 0, D + hop, 0); } else { set(4, c * A - q, 0, 0, D + hop, 0); set(7, -c * A - q, 0, 0, D + hop, 0); set(10, -c * A - q, 0, 0, D + hop, 0); set(13, c * A - q, 0, 0, D + hop, 0); } set(16, run ? -.5 : 0, 0, 0, D + hop, 0, sin(t * 5 + b.h * 7) * .2); return;
+  }
   const drop = lie ? -hgt * .72 : 0, pit = sit && !bird ? -.42 : 0, bob = go ? abs(c) * hgt * .05 : 0; set(0, pit, 0, 0, drop + bob - (pit ? hgt * .16 : 0), 0); const hb = b.bark > t ? max(0, sin(t * 16)) : 0, peck = bird && !go ? sm(.6, .8, sin(t * 1.7 + b.h * 9)) : 0; set(3, (lie ? .35 : pit * -.2) - hb * .3 + peck * 1.6 + (bird && go ? c * .12 : 0), 0, 0, drop + bob + (pit ? hgt * .28 : 0) - peck * hgt * .35, (pit ? -hgt * .10 : 0) + (bird && go ? c * .015 : 0) + peck * hgt * .2, sin(t * .7 + b.h * 7) * .4 * (go ? .2 : 1));
   if (bird) { set(4, 0, sin(t * 3 + b.h * 5) > .96 ? .5 : 0, 0, 0, 0); set(7, 0, sin(t * 3 + b.h * 5) > .96 ? -.5 : 0, 0, 0, 0); set(10, go ? c * .7 : 0); set(13, go ? -c * .7 : 0); } else { const f = go ? .55 : 0; set(4, lie ? -1.35 : pit ? .0 : c * f, 0, 0, drop + (pit ? hgt * .2 : 0), 0); set(7, lie ? -1.35 : pit ? .0 : -c * f, 0, 0, drop + (pit ? hgt * .2 : 0), 0); set(10, lie ? -1.4 : sit ? -1.15 : -c * f, 0, 0, drop - (sit ? hgt * .42 : 0), 0); set(13, lie ? -1.4 : sit ? -1.15 : c * f, 0, 0, drop - (sit ? hgt * .42 : 0), 0); } set(16, pit, 0, 0, drop - (pit ? hgt * .3 : 0), 0, sin(t * (go ? 9 : 4) + b.h * 7) * .45);
 }
@@ -2323,8 +2337,8 @@ N=bump(vP,N,vec2(dFdx(wh),dFdy(wh)),1.);
 /* ───────── 화면에 세우기 ───────── */
 const CYC = { walk: 1.36, run: 2.45, sneak: .95, carry: 1.2, log: 1.15, pail: 1.15, push: .9, zwalk: .92, zrun: 2.15, zcrawl: .8 };
 /* 겹쳤을 때 비켜 설 수 있는 정도: 2 서 있거나 걷는 이, 1 일하는 이(적지 않은 것), 0 자리가 정해진 이, -1 일부러 붙어 있는 이 */
-const MOVE = { idle: 2, walk: 2, run: 2, sneak: 2, carry: 2, log: 2, pail: 2, guard: 2, look: 2, talk: 2, stretch: 2, sing: 2, clap: 2, point: 2, freeze: 2, wave: 2, cheer: 2, salute: 2, throw: 2, jump: 2, broom: 2, sit: 0, sleep: 0, lie: 0, eat: 0, write: 0, sew: 0, doze: 0, saw: 0, trip: 0, climb: 0, ride: 0, hug: -1, treat: -1, cut: -1, kneel: -1 };
-const GT = [null, null, null, 'bow', null, null, null], MT = [null, 'bat', 'spear', 'axe', 'shovel', 'knife', 'pipe'], TP = { hoe: 'hoe', hammer: 'hammer', saw: 'saw', chop: 'axe', pail: 'pail', scoop: 'pail', pass: 'pail', pour: 'pail', cook: 'ladle', eat: 'spoon', write: 'pen', radio: 'mic', fix: 'wrench', cut: 'knife', plant: 'trowel', broom: 'broom', sew: 'needle', eatg: 'rice' };
+const MOVE = { idle: 2, walk: 2, run: 2, sneak: 2, carry: 2, log: 2, pail: 2, guard: 2, look: 2, talk: 2, stretch: 2, sing: 2, clap: 2, point: 2, freeze: 2, wave: 2, cheer: 2, salute: 2, throw: 2, jump: 2, broom: 2, sit: 0, sleep: 0, lie: 0, eat: 0, write: 0, sew: 0, meal: 0, gnaw: 0, roast: 0, angle: 0, draw: 0, loose: 0, aimsp: 0, cast: 0, scrape: 0, doze: 0, saw: 0, trip: 0, climb: 0, ride: 0, hug: -1, treat: -1, cut: -1, kneel: -1 };
+const GT = [null, null, null, 'bow', null, null, null], MT = [null, 'bat', 'spear', 'axe', 'shovel', 'knife', 'pipe'], TP = { hoe: 'hoe', hammer: 'hammer', saw: 'saw', chop: 'axe', pail: 'pail', scoop: 'pail', pass: 'pail', pour: 'pail', cook: 'ladle', eat: 'spoon', write: 'pen', radio: 'mic', fix: 'wrench', cut: 'knife', plant: 'trowel', broom: 'broom', sew: 'needle', eatg: 'rice', meal: 'spoon', scrape: 'knife' }, HAUL = { buck: 1, boar: 1, bask: 1 };
 const OWN = { no: [0, 0, 0], run: [0, .2, .1], walk: [0, .1, .09] }, LONGL = {}, HOLDS = { idle: 1, walk: 1 }, fr = v => v - Math.floor(v);
 const FLAT = { sleep: 1, lie: 1 }, DUTYQ = {}, DUTY = {};
 const SEAT = { truck: [null, null, [.55, .45, -1.2], [-.55, .45, -1.2], [.55, .45, -2.3], [-.55, .45, -2.3], [.1, .45, -1.8], [.6, .45, -.3], [-.6, .45, -.3]], boat: [[0, .05, -1.1], [.3, .05, -.2], [-.3, .05, -.2], [0, .05, .7]], ferry: [] };
@@ -2418,17 +2432,16 @@ Z.Bodies = class {
     cold = (p.wear || 0) + (p.jige || 0) * 10 + (p.dong ? 100 : 0) + (p.job === 'build' ? 200 : 0); let b = this.M.get(p.id); if (!b) { b = this.mk(p.id, 'p', ((p.lk || p.id * 37) % 9973) / 9973); b.cold = cold; this.dress(b, lookOf(W, p, cold)); } else if (b.cold !== cold || b.baby !== !!p.baby || b.rag !== !!p.rag) { b.cold = cold; this.dress(b, lookOf(W, p, cold)); } b.baby = !!p.baby; b.rag = !!p.rag; b.seen = this.frame; if (!me && !ride && b.ox) { px += b.ox; pz += b.oz; } if (this.E && !me && !ride && !(this.st && this.st.e.tp === p.id)) { this.aside(p.id, px, py, pz); px = this.ax; pz = this.az; } const d = this.track(b, px, py, pz, pa, adt); if (ride) { b.x = px; b.z = pz; b.y = py; b.a = pa; } this.rise(b, !ride && p.b < 0 && !(p.f > 0) ? G.foot(b.x, b.z) : 0, adt); b.yo = hi ? 0 : (p.yo || 0) / b.sc.h; b.arms = p.arms; b.mel = p.mel; b.arm = 0; b.trz = p.trz ? 1 : 0; b.drv = ride === 2; b.kid = p.age < 14 ? 1 : 0; b.fem = 1 - b.fe[10]; b.lame = p.hp < 45 || p.rag ? 1 : 0; b.lis = p.say && p.say.t > t ? 0 : 1; b.no = p.cut ? 1 : 0; b.ap = me ? clamp(-(this.mp || 0), -.7, .5) : p.y > 1.5 ? -.22 : b.gy > .9 ? -.12 : 0;
     let q = p.pose || 'idle', tool = null, car = null; const ex = []; if (p.held === 'lie') q = 'lie'; else if (p.tied) q = 'tied'; if (!Z.POSE[q]) q = 'idle'; if (ride) q = ride === 3 ? SEAT.ferry.q[p.id % 10] : 'ride'; if (q === 'idle' && b.v > .35 && !ride) q = 'walk'; if ((q === 'walk' || q === 'run') && b.v < .08 && !p.v) q = 'idle'; b.sw = p.sw > t ? (p.sw - t) / .55 : 0; b.sh = p.sh > t ? (p.sh - t) / .25 : 0; const act = p.act, duty = p.mode === 1 || p.foe || p.pt || q === 'guard' || q === 'shoot' || q === 'reload' || q === 'melee' || act && DUTY[act.k] || ride && p.arms, g = GT[p.arms], m = MT[p.mel];
     if (duty && DUTYQ[q]) { if (q === 'melee') { tool = m || g; } else if (g && p.arms !== 6) { tool = g; b.arm = 1; } else if (m) { tool = m; b.arm = 1; } if (p.arms === 6 && q === 'shoot') tool = b.sh ? null : 'stone'; } else if (TP[q]) tool = TP[q]; if (p.tool) tool = p.tool; if (ride && (b.drv || me)) { /* 운전하거나 차에 앉아 볼 때는 총을 내려놓는다 */ tool = null; b.arm = 0; } if (q === 'drill' && g) { tool = g; b.arm = 1; } if (tool === 'pail' && q === 'pass' && (floor(b.t * .55 + b.h * .3) & 1)) tool = 'pail'; if (!me && g && tool !== g && q !== 'sleep' && q !== 'lie' && (p.role === 'guard' || p.role === 'scout' || p.foe)) ex.push('s:' + g); if (tool === 'bow' && (q === 'shoot') && !b.sh) { ex.push('t:arrow'); }
-    if (q === 'carry') car = p.load || 'sack'; else if (q === 'log') car = 'logp'; else if (q === 'read') car = 'book'; else if (q === 'eat') car = 'bowl'; else if (q === 'sew') car = 'cloth'; else if (q === 'drop') { const k = act && act.k; car = k === 'log' ? 'logp' : k === 'pour' || k === 'water' ? null : 'sack'; if (!car) tool = 'pail'; } if ((q === 'sleep' || q === 'lie') && p.b >= 0) ex.push('quilt');
+    if (q === 'carry') car = p.load || 'sack'; else if (q === 'log') car = HAUL[p.load] ? p.load : 'logp'; else if (q === 'read') car = 'book'; else if (q === 'eat' || q === 'meal') car = 'bowl'; else if (q === 'sew') car = 'cloth'; else if (q === 'drop') { const k = act && act.k; car = p.tool === 'hareh' ? null : HAUL[p.load] ? p.load : 'sack'; } if (p.bk) ex.push('s:' + p.bk); if ((q === 'sleep' || q === 'lie') && p.b >= 0) ex.push('quilt');
     // 말하거나 무언가를 볼 때 고개를 돌린다
     let hy = 0; const eye = p.sface || p.tz && p.mode === 0 && p.tz; if (eye) { const o = this.M.get(eye); if (o && this.frame - o.seen < 3) hy = clamp(wrap(Math.atan2(o.x - b.x, o.z - b.z) - b.a), -.9, .9); } b.hy += (hy - b.hy) * min(1, adt * 5); const bl = p.rag ? .3 : p.hp < 35 ? .5 : p.hp < 65 ? .25 : p.bite && p.bite.known ? .2 : 0; b.c[37] = b.cf[37] = bl; this.act(b, q, adt, d); Z.mood(b, p, adt, t, q, eye ? hy : 0); const s = this.s0 || (this.s0 = {}); s.b = b; s.inn = inn; s.tool = tool; s.car = car; s.ex = ex; return s;
   }
-  pet(p, W, view, adt, G, t) { if (p.hide) return; const k = Z.PETS[p.k] ? p.k : 'dog', inn = this.where(p); if (inn < 0) return; const y = p.b >= 0 ? Z.Nav.height(W.x.M, p) : 0; if (!this.vis(p.x, y, p.z)) return; let b = this.M.get(p.id); if (!b) { b = this.mk(p.id, 'pet', (p.id * 37 % 997) / 997); b.kind = k; b.k2 = 1; b.sc = { h: 1 }; } b.kind = k; b.seen = this.frame; const d = this.track(b, p.x, y, p.z, p.a, adt); b.gy = p.b < 0 ? G.y(b.x, b.z) : 0; b.ph += d / (k === 'dog' ? .75 : k === 'cat' ? .45 : k === 'hen' ? .22 : .1); b.t += adt; b.pose = p.pose; b.bark = p.bark ? p.bark - 24 : 0; b.hx = b.x; b.hz = b.z; b.hh = b.y + b.gy + (k === 'dog' ? .75 : .4); if (this.n >= this.nr) return; const r = this.n++, row = this.R[r]; solvePet(b, row, W, t); row.fill(0, 216); row[251] = b.h; this.add('pet:' + k, r, inn); }
+  pet(p, W, view, adt, G, t) { if (p.hide) return; const k = Z.PETS[p.k] ? p.k : 'dog', inn = this.where(p); if (inn < 0) return; const y = p.b >= 0 ? Z.Nav.height(W.x.M, p) : 0; if (!this.vis(p.x, y, p.z)) return; let b = this.M.get(p.id); if (!b) { b = this.mk(p.id, 'pet', (p.id * 37 % 997) / 997); b.kind = k; b.k2 = 1; b.sc = { h: 1 }; } b.kind = k; b.seen = this.frame; const d = this.track(b, p.x, y, p.z, p.a, adt); b.gy = p.b < 0 ? G.y(b.x, b.z) : 0; const w = Z.BEAST && Z.BEAST[k]; b.ph += d / (w ? (b.v > 2.2 ? w.rn : w.ph) : k === 'dog' ? .75 : k === 'cat' ? .45 : k === 'hen' ? .22 : .1); b.t += adt; b.pose = p.pose; b.bark = p.bark ? p.bark - 24 : 0; b.hx = b.x; b.hz = b.z; b.hh = b.y + b.gy + (k === 'dog' ? .75 : .4); if (this.n >= this.nr) return; const r = this.n++, row = this.R[r]; solvePet(b, row, W, t); row.fill(0, 216); row[251] = b.h; this.add('pet:' + k, r, inn); }
   /* 화면 표시에 쓰는 자리 */
   at(id) { const b = this.M.get(id); return b && this.frame - b.seen < 3 ? b : null; }
   drop() { for (const k in this.grp) { const g = this.grp[k]; if (g && g.k === k) for (const m of g.m) this.g.drop(m); } this.tex.dispose(); if (this.uBn.value === this.tex) this.uBn.value = null; }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* fx.js: 연기, 불, 먼지, 물방울, 바큇자국, 비와 눈, 밤 불빛, 새.
@@ -2617,7 +2630,6 @@ Z.Fx = class {
   drop() { this.sm.drop(); this.br.drop(); this.mk.drop(); this.tk.drop(); this.im.drop(); for (const m of [this.rn, this.sn, this.dr, this.bd, this.rg, this.fb]) { if (!m) continue; this.g.scene.remove(m); m.geometry.dispose(); m.material.dispose(); } }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* view.js: 세상(W)을 화면으로. 해와 하늘, 카메라, 건물·물건·사람을 한데 모아 매 순간 그린다. */
@@ -2664,7 +2676,42 @@ Z.View = class {
   frame(dt, dry) { const W = this.W; if (!W) return; this.time += dt; this.gfx.U.uTime.value = this.time; if (!this.fixed) this.resize(); this.pre = null; const E = this.eyes; if (!E || !E.step(dt)) { this.camera(dt); this.reach = this.gfx.span; } this.light(W); for (const p of this.parts) if (p.update && p !== this.pre) p.update(dt, W, this); if (dry) this.gfx.prep(); else this.gfx.render(); }
 };
 })(window.Z = window.Z || {});
-
+</script>
+<script>
+/* walk.js: 주민의 눈높이로 마을을 걸어 다닌다. 키보드와 마우스, 휴대폰에서는 손가락 두 개로 움직인다. 보기만 할 뿐 마을에는 아무 영향도 주지 않는다. */
+(function (Z) {
+'use strict';
+const PI = Math.PI, { clamp, mix } = Z.mathv, EYE = 1.58;
+/* 걸을 때만 보이는 하늘: 지평선은 안개색과 이어지고 위로 갈수록 맑아진다. 밤에는 별이 뜬다 */
+const SV = `${Z.GL.COMMON} varying vec3 vR; void main(){ vR=position; gl_Position=projectionMatrix*viewMatrix*vec4(position*600.+uCam,1.); gl_Position.z=gl_Position.w*.99999; }`;
+const SF = `${Z.GL.COMMON} varying vec3 vR; float h2(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); } float ns(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y); }
+void main(){ vec3 r=normalize(vR); float h=max(r.y,0.), day=1.-uNight, cl=1.-uFog.y; vec3 top=uSky*mix(vec3(.46,.54,.72),vec3(.42,.86,1.62),day*cl); vec3 c=mix(uFogC,top,smoothstep(.0,.55,pow(h,.72))*mix(.5,1.,cl)); float s=max(dot(r,uSun),0.); c+=uSunC*day*cl*(pow(s,900.)*3.+pow(s,24.)*.05+pow(s,5.)*.022);
+  if(h>.02){ vec2 p=r.xz/(r.y+.16); float n=ns(p*1.3+uTime*.006)*.5+ns(p*2.9-uTime*.004)*.3+ns(p*6.3)*.14+ns(p*13.)*.06; float a=smoothstep(.52,.78,n)*smoothstep(.02,.22,h); c=mix(c,uFogC*.55+uSunC*mix(.16,.11,uNight)*(.8+.5*pow(s,6.))+uSky*.35,a*.62*mix(1.,.35,uNight)); vec3 q=floor(r*150.), f=fract(r*150.)-.5; float k=h2(q.xy+q.z*7.3); c+=vec3(.75,.85,1.)*step(.9965,k)*smoothstep(.34,.0,length(f))*uNight*cl*(1.-a)*smoothstep(.03,.25,h)*.85; }
+  gl_FragColor=vec4(c,1.); }`;
+Z.Walk = class {
+  constructor(view) { this.v = view; this.active = 0; this.find = null; this.x = 0; this.z = 8; this.y = 0; this.yaw = PI; this.pit = 0; this.ty = PI; this.tp = 0; this.zm = 1; this.vx = 0; this.vz = 0; this.mx = 0; this.mz = 0; this.ph = 0; this.hold = 0; this.key = {}; const T3 = window.THREE, g = view.gfx, m = this.dome = new T3.Mesh(new T3.SphereGeometry(1, 32, 20), new T3.ShaderMaterial({ uniforms: g.U, vertexShader: SV, fragmentShader: SF, side: T3.BackSide, depthWrite: false })); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 900; m.visible = false; g.scene.add(m); }
+  free(x, z) { const n = this.v.W.x.nav, c = Z.Nav.cell; if (Math.abs(x) > 117 || Math.abs(z) > 117) return false; for (const [a, b] of [[.28, 0], [-.28, 0], [0, .28], [0, -.28]]) { const i = c(x + a, z + b); if (i < 0 || !n.pw[i]) return false; } return true; }
+  near(x, z) { for (let r = 0; r < 26; r += .6) for (let k = 0; k < 14; k++) { const a = k / 14 * PI * 2, X = x + Math.sin(a) * r, Y = z + Math.cos(a) * r; if (this.free(X, Y)) return [X, Y]; } return [0, 8]; }
+  /* 지금 보던 자리에서 내려선다. 너무 멀리서 보고 있었으면 마을 가운데에서 시작한다 */
+  enter() {
+    const v = this.v, n = v.now, far = n.d > 60, s = far ? this.near(3.2, 10.5) : this.near(n.x + Math.sin(n.yaw) * Math.min(9, n.d * .5), n.z + Math.cos(n.yaw) * Math.min(9, n.d * .5)); this.x = s[0]; this.z = s[1]; this.yaw = this.ty = far ? Math.atan2(-s[0], -s[1]) : Math.atan2(n.x - s[0], n.z - s[1]) || n.yaw + PI; this.pit = this.tp = -.02; this.zm = this.zt = 1; this.vx = this.vz = this.mx = this.mz = 0; this.y = v.ground.y(s[0], s[1]); this.active = 1; this.dome.visible = true; if (v.bodies) v.bodies.mb = this.mb = { a: this.yaw, me: 0 };
+  }
+  leave() {
+    if (!this.active) return; const v = this.v, c = v.gfx.cam; this.active = 0; this.dome.visible = false; v.fp = null; if (v.bodies && v.bodies.leave) v.bodies.leave(); c.fov = 22; c.rotation.order = 'XYZ'; const e = { x: this.x, z: this.z, y: this.y, d: 24, tilt: .5, yaw: this.yaw + PI }; Object.assign(v.eye, e); Object.assign(v.now, e); v.snap = 1;
+  }
+  turn(dx, dy) { const k = .0042 * (this.fov || 62) / 62; this.ty -= dx * k; this.tp = clamp(this.tp - dy * k, -1.15, 1.1); }
+  zoom(k) { this.zt = clamp((this.zt || 1) * k, .42, 1); }
+  keys(k) { this.key = k; }
+  step(dt) {
+    if (!this.active) return false; const v = this.v, g = v.gfx, c = g.cam, k = this.key, as = v.sw / v.sh; if (k.q || k.e) this.ty += ((k.q ? 1 : 0) - (k.e ? 1 : 0)) * dt * 1.9; const q = 1 - Math.exp(-dt * 20); this.yaw += (this.ty - this.yaw) * q; this.pit += (this.tp - this.pit) * q; this.zm += ((this.zt || 1) - this.zm) * (1 - Math.exp(-dt * 10));
+    /* 걷기: 앞뒤 f, 옆 s(오른쪽이 +). 오래 누르면 조금 빨라진다 */
+    let f = (k.u ? 1 : 0) - (k.d ? 1 : 0) - this.mz, s = (k.r ? 1 : 0) - (k.l ? 1 : 0) + this.mx; const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; } this.hold = l > .8 ? this.hold + dt : 0; const sp = mix(3.1, 5.6, clamp((this.hold - 1.2) / 1.6, 0, 1)), sx = Math.sin(this.yaw), sz = Math.cos(this.yaw), tx = (sx * f - sz * s) * sp, tz = (sz * f + sx * s) * sp, a = 1 - Math.exp(-dt * 9); this.vx += (tx - this.vx) * a; this.vz += (tz - this.vz) * a; const ox = this.x, oz = this.z; if (!this.free(ox, oz)) { const n = this.near(ox, oz); this.x += (n[0] - ox) * a; this.z += (n[1] - oz) * a; } else { const X = ox + this.vx * dt, Y = oz + this.vz * dt; if (this.free(X, Y)) { this.x = X; this.z = Y; } else if (this.free(X, oz)) { this.x = X; this.vz = 0; } else if (this.free(ox, Y)) { this.z = Y; this.vx = 0; } else this.vx = this.vz = 0; }
+    const mv = Math.hypot(this.x - ox, this.z - oz); this.ph += mv / .78; const go = clamp(mv / Math.max(dt, .001) / 3, 0, 1), bob = v.calm ? 0 : Math.abs(Math.sin(this.ph * PI)) * .035 * go; this.y += (v.ground.foot(this.x, this.z) - this.y) * (1 - Math.exp(-dt * 10));
+    const F = (as > 1 ? 62 : mix(62, 80, clamp((1 - as) / .55, 0, 1))) * this.zm, y = this.y + EYE + bob; this.fov = F; c.position.set(this.x, y, this.z); c.rotation.order = 'YXZ'; c.rotation.set(this.pit, this.yaw + PI, 0); c.fov = F; c.near = .06; c.far = 1700; if (c.view && c.view.enabled) c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld(true); v.ox = v.oy = 0;
+    const hh = Math.tan(F * PI / 360), R0 = [44, 60, 78][g.q], n = v.now; g.dist = 8; g.focus.set(this.x + sx * R0 * .6, 0, this.z + sz * R0 * .6); g.span = R0; v.reach = 130; v.px = g.H / (hh * 24); v.pc = v.sh / (hh * 24); g.U.uFade.value.set(0, 0, 0, 1); v.fp = Object.assign(this.o || (this.o = {}), { x: this.x, y, z: this.z, k: g.H / (2 * hh), yaw: this.yaw, pit: this.pit, sx, sz, hh, id: 0, in: 0, bad: 0, fear: 0, zed: 0 }); n.x = this.x; n.z = this.z; n.y = this.y; n.d = 13; n.tilt = .6; n.yaw = this.yaw + PI; v.eye.x = this.x; v.eye.z = this.z; if (this.mb) { this.mb.a = this.yaw; if (v.bodies && v.bodies.mb !== this.mb) v.bodies.mb = this.mb; } return true;
+  }
+};
+})(window.Z = window.Z || {});
 </script>
 <script>
 /* cam.js: 보는 사람의 손과 눈. 끌고 돌리고 확대하기, 집과 사람 짚기, 둥근 카메라, 일이 난 곳을 스스로 찾아가는 카메라. */
@@ -2752,7 +2799,6 @@ Z.Cam = class {
   }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* kit.js: 마을의 집과 시설을 그리는 재질과 틀. 같은 모양은 한 번에 그리고, 하나하나 따로 지어 올라간다. */
@@ -2895,7 +2941,6 @@ const glyph = ch => { if (JD[ch]) return JD[ch].map(q => [.18 + q[0] * .64, q[1]
   if (V[0] === 1) { put(JC[a] || [], .02, b + .06 * (z ? 0 : 1), .56, .94); put(V.slice(1), .66, b - (z ? .02 : 0), 1, 1); } else if (V[0] === 0) { const h = z ? .22 : .36; put(JC[a] || [], .14, b + h + .06, .86, .98); put(V.slice(1), 0, b, 1, b + h); } else { put(JC[a] || [], .04, b + .36, .52, .96); put(JV[V[1]].slice(1), 0, b + .02, .64, b + .3); put(JV[V[2]].slice(1), .7, b, 1, 1); } if (z) put(JC[z] || [], .12, 0, .9, .30); return O; };
 C.sign = (g, x, y, z, w, h, c, o) => { o = o || {}; g.push().tr(x, y, z).ry(o.a || 0); g.set(L.paint, c, .3, o.em || 0).box(-w / 2, 0, -.06, w / 2, h, .06, 0); g.set(L.paint, o.t || '#f2ead6', .3, o.te || 0); const T = o.w || '마을', n = T.length, u = Math.min(h * .66, w * .9 / (n * 1.16)), k = u * .068; if (!g.lo) for (let i = 0; i < n; i++) { const X = (i - (n - 1) / 2) * u * 1.16 - u / 2, Y = h / 2 - u / 2; for (const q of glyph(T[i])) { const ax = X + q[0] * u, ay = Y + q[1] * u, bx = X + q[2] * u, by = Y + q[3] * u, l = Math.hypot(bx - ax, by - ay) || 1, dx = (bx - ax) / l * k, dy = (by - ay) / l * k; g.quad([ax - dx + dy, ay - dy - dx, .075], [bx + dx + dy, by + dy - dx, .075], [bx + dx - dy, by + dy + dx, .075], [ax - dx - dy, ay - dy + dx, .075]); } } g.pop(); };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* homes.js: 사람이 사는 집. 움막, 초가집, 기와집, 벽돌집, 아파트. 앞은 모두 +z(남쪽). */
@@ -3026,7 +3071,6 @@ Z.H = { base, hall, porch, roof, yard, plinth, kiw, rail, PLA, PINE, STONEW, apt
 /* ═════════ 기다리는 사람들의 천막 ═════════ */
 Z.kind('tent0', g => { C.log(g, [0, 0, 1.2], [0, 1.75, 1.2], .045, 1); C.log(g, [0, 0, -1.2], [0, 1.75, -1.2], .045, 2); C.log(g, [0, 1.75, 1.35], [0, 1.75, -1.35], .04, 3); for (const q of [1, -1]) { g.set(L.burlap, '#a89468', .02); const n = 6, P = []; for (let j = 0; j <= 4; j++) { const R = [], v = j / 4; for (let i = 0; i <= n; i++) { const z = (i / n * 2 - 1) * -q * 1.3; R.push([q * 1.35 * (1 - v), 1.75 * v - .08 * Math.sin(v * PI), z]); } P.push(R); } C.skin(g, P, p => [p[2], p[1]]); C.skin(g, P.map(r => r.slice().reverse()), p => [p[2], p[1]]); } g.set(L.straw, '#b89c62', .02).box(-.9, .01, -1.1, .9, .06, 1.1, 4); });
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* works.js: 마을의 시설. 움막 시대의 우물부터 도시의 전망탑까지. 앞은 모두 +z(남쪽). */
@@ -3096,7 +3140,6 @@ Z.SITES = {
   well: [['well', 'well'], ['fount', 'apt']], store: [['store', 'store'], ['store2', 'market'], ['store3', 'power'], ['mall', 'mall']], watch: [['watch', 'watch'], ['finish', 'finish']], mill: [['mill', 'mill'], ['factory', 'factory']], smith: [['smith', 'smith'], ['garage', 'power'], ['office', 'office']], seodang: [['seodang', 'seodang'], ['school', 'school']], bridge: [['bridge', 'bridge'], ['bridge2', 'power']], market: [['market', 'market'], ['shops', 'power']], gwana: [['gwana', 'gwana'], ['eup', 'eup']], yakbang: [['yakbang', 'yakbang'], ['hospital', 'hospital']], station: [['station', 'station']], tower: [['tower', 'tower']],
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* works2.js: 초가 시대부터 도시까지의 시설. 앞은 모두 +z(남쪽). */
@@ -3175,7 +3218,6 @@ Z.WORKX = {
 /* 물레는 늘 돈다 */
 Z.townTick = (T, dt) => { const w = T.works.mill; if (w && w.wheel && w.p >= .95) { const q = w.wheel; q.rx = (q.rx + dt * .55) % (PI * 2); T.kit.move(q); } };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* extras.js: 마을에 하나씩 늘어나는 작은 것 60가지. 순서와 수는 state.json의 extras를 그대로 따른다. 앞은 +z(남쪽). */
@@ -3320,14 +3362,13 @@ Z.Extras = class {
     const T = this.T, K = T.kit; if (!T.S || !(dt > 0)) return; if ((this.wait -= dt) <= 0) { let d = 0; for (const k of this.on.keys()) if (!this.want.has(k)) { this.off(k); d = 1; break; } if (!d) for (const [k, p] of this.want) { const r = this.on.get(k); if (!r) { this.put(k, p); d = 1; break; } r.goal = p; } this.wait = d ? 1.3 : .5; if (this.cm !== this.mid) this.center(); this.power(); }
     for (const r of this.on.values()) if (r.p !== r.goal) { r.p = r.goal > r.p ? Math.min(r.goal, r.p + dt * .3) : r.goal; for (const q of r.q) K.prog(q, r.p); for (const e of r.live || []) e.off = r.p < .95 ? 1 : 0; const a = r.o.at[Math.floor(R() * r.o.at.length)]; if (a && R() < dt * 3) Z.event(W, 'dust', a[0] + (R() - .5) * (r.o.m || [2])[0], a[1] + (R() - .5) * (r.o.m || [2, 2])[1], { s: .5 }); }
     if (this.poles && this.pw !== this.pg) { this.pw = this.pg > (this.pw || 0) ? Math.min(this.pg, (this.pw || 0) + dt * .12) : this.pg; this.poleProg(); }
-    /* 닭과 개 */ for (const q of W.pets) { if ((q.T -= dt) <= 0) { if (q.v) { q.v = 0; q.pose = 'sit'; q.T = 1.5 + R() * 5; } else { const r = q.k === 'dog' ? 3 : 1.8, a = R() * 6.28; q.tx = q.hx + Math.sin(a) * r * R(); q.tz = q.hz + Math.cos(a) * r * R() + .3; q.v = q.k === 'dog' ? .9 : .4; q.pose = 'walk'; q.T = 8; } } if (q.v) { const dx = q.tx - q.x, dz = q.tz - q.z, d = Math.hypot(dx, dz); if (d < .08 || !T.folk.free(q.x + dx / d * .3, q.z + dz / d * .3)) { q.T = 0; } else { q.x += dx / d * q.v * dt; q.z += dz / d * q.v * dt; q.a = Math.atan2(dx, dz); } } }
+    /* 닭과 개 */ for (const q of W.pets) { if (q.wild) continue; if ((q.T -= dt) <= 0) { if (q.v) { q.v = 0; q.pose = 'sit'; q.T = 1.5 + R() * 5; } else { const r = q.k === 'dog' ? 3 : 1.8, a = R() * 6.28; q.tx = q.hx + Math.sin(a) * r * R(); q.tz = q.hz + Math.cos(a) * r * R() + .3; q.v = q.k === 'dog' ? .9 : .4; q.pose = 'walk'; q.T = 8; } } if (q.v) { const dx = q.tx - q.x, dz = q.tz - q.z, d = Math.hypot(dx, dz); if (d < .08 || !T.folk.free(q.x + dx / d * .3, q.z + dz / d * .3)) { q.T = 0; } else { q.x += dx / d * q.v * dt; q.z += dz / d * q.v * dt; q.a = Math.atan2(dx, dz); } } }
   }
   lit(n) { const K = this.T.kit, on = n > .15 ? 1 : 0; for (const r of this.on.values()) { if (r.p < .9) continue; for (const q of r.q) K.lit(q, on); } for (const e of this.poles || []) e.l.off = !(on && e.ok); }
 };
 /* 우마차와 수레는 carts.js가 쓰는 모양과 같다 */
 const CART = (g, m) => { for (const q of m === 'w' ? [1] : [-1, 1]) { const x = m === 'w' ? 0 : q * .85, R0 = m === 'w' ? 0 : .68, R1 = .68, dz = m === 'w' ? .3 : 0; if (m !== 'b') { let p = null; for (let i = 0; i <= 18; i++) { const a = i / 18 * PI * 2, k = [x, R0 + Math.cos(a) * R1 * .93, Math.sin(a) * R1 * .93 - .3 + dz]; if (p) C.beam(g, p, k, .09, .11, '#6f5238'); p = k; } for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; C.beam(g, [x, R0, -.3 + dz], [x, R0 + Math.cos(a) * R1 * .9, -.3 + dz + Math.sin(a) * R1 * .9], .05, .06, '#7a5c40'); } g.set(L.bark, '#5f4630', .05).rod([x - .12, R0, -.3 + dz], [x + .12, R0, -.3 + dz], .11, 10, 3); } if (m === 'w') return; C.beam(g, [q * .6, .86, -1.7], [q * .42, .8, 2.6], .09, .1, '#7a5c40'); } C.log(g, [-.85, .68, -.3], [.85, .68, -.3], .06, 3); for (let i = 0; i < 10; i++) g.set(L.planks, '#a5855c', .05).tint('#a5855c', .85 + hs(i, 4) * .3).box(-.7, .9, -1.65 + i * .27, .7, .95, -1.42 + i * .27, 0); for (const q of [-1, 1]) { C.beam(g, [q * .7, 1.25, -1.65], [q * .7, 1.25, 1.0], .05, .06, '#7a5c40'); for (const z of [-1.6, -.75, .1, .95]) C.beam(g, [q * .7, .92, z], [q * .7, 1.27, z], .05, .05, '#7a5c40'); } }; Z.kind('oxcart', g => CART(g), { min: 1.5 }); Z.kind('cartb', g => CART(g, 'b'), { min: 1.4 }); Z.kind('cartw', g => CART(g, 'w'), { min: 1.4 });
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* garb.js: 시대마다 입는 옷. 움막의 삼베와 가죽, 초가의 무명 저고리, 기와의 물들인 한복, 읍내의 셔츠와 교복, 도시의 요즘 옷. */
@@ -3408,7 +3449,145 @@ Z.folkLook = (W, p) => {
   if (hat) add(hat); if (out) add(out); o.hatOn = hat; o.outOn = out; return o;
 };
 })(window.Z = window.Z || {});
+</script>
+<script>
+/* wild.js: 들짐승과 사냥, 잡아 온 것을 구워 먹는 일. 모두 보여 주기 위한 살림살이이며 state.json의 숫자는 읽기만 하고 바꾸지 않는다. 피와 다침은 그리지 않는다. */
+(function (Z) {
+'use strict';
+const L = Z.L, C = Z.C, { G, P } = Z.RK, PI = Math.PI, HP = PI / 2, hyp = Math.hypot, hs = C.hs, R = Math.random, rr = (a, b) => a + R() * (b - a), pk = a => a[Math.floor(R() * a.length)], { clamp, mix } = Z.mathv;
+const N = 240, HALF = 120, cell = Z.Nav.cell;
 
+/* ───────── 손에 드는 것 ───────── */
+const T = Z.TOOLS, wood = (g, c) => P(g, 'fix', L.planks, c || '#8a6a44', .12), TAN = '#97795a';
+/* 시위를 당긴 활: 화살이 메겨져 있다 */
+T.bowd = g => { wood(g, '#6e4a30'); let p = null; for (let i = 0; i <= 10; i++) { const u = i / 5 - 1, q = [0, u * .60, -.30 * u * u]; if (p) g.rod(p, q, .011 - Math.abs(u) * .005, 5); p = q; } P(g, 'fix', L.cloth, '#3a2f28', .05).rod([0, -.06, 0], [0, .06, 0], .017, 6, 3); P(g, 'fix', L.paint, '#d9d3c4', .1).rod([0, -.60, -.30], [0, 0, -.54], .0024, 3).rod([0, 0, -.54], [0, .60, -.30], .0024, 3); wood(g, '#b39a6e').rod([0, .02, -.54], [0, .02, .2], .0042, 4); P(g, 'fix', L.rust, '#8b8d8c', .5).rod([0, .02, .2], [0, .02, .26], .008, 4, 0, .001); P(g, 'fix', L.cloth, '#c9b48a', .05).box(-.001, .005, -.52, .001, .035, -.45, 0); };
+const meat = (g, y0, n, r) => { for (let i = 0; i < n; i++) P(g, 'fix', L.dirt, ['#7a4a2c', '#94623a', '#63391f'][i % 3], .25).ball(0, y0 + i * r * 1.5, 0, r, r * .85, r, 8, 6); };
+T.skew = g => { wood(g, '#a58a5c').rod([0, -.08, 0], [0, .44, 0], .006, 5, 3); meat(g, .2, 3, .04); };
+T.rod = g => { wood(g, '#a58a4e').rod([0, -.3, 0], [0, 2.3, 0], .014, 6, 3, .004); P(g, 'fix', L.paint, '#e8e3d4', .1); let p = [0, 2.3, 0]; for (let i = 1; i <= 5; i++) { const u = i / 5, q = [0, 2.3 - u * .9, -u * 1.9 + u * u * .15]; g.rod(p, q, .0022, 3); p = q; } };
+/* 손에 늘어뜨려 드는 것 */
+T.hareh = g => { P(g, 'fix', L.cloth, TAN, .05).rod([.012, -.02, 0], [.016, -.13, .01], .011, 5, 3).rod([-.012, -.02, 0], [-.016, -.13, .01], .011, 5, 3).ball(0, -.17, .015, .04, .05, .045, 8, 6).ball(0, -.33, 0, .062, .13, .065, 9, 7); for (const q of [1, -1]) g.rod([q * .03, -.42, .0], [q * .04, -.58, .03], .018, 6, 3, .011); P(g, 'fix', L.cloth, '#efe8da', .05).ball(0, -.45, -.05, .024, .024, .024, 6, 4); };
+T.fishh = g => { for (let i = 0; i < 3; i++) { const a = i - 1; P(g, 'fix', L.dirt, i & 1 ? '#a3a196' : '#8b8a7e', .3).push().tr(a * .035, -.2, (i & 1) * .03).rz(a * .2).ball(0, 0, 0, .026, .10, .04, 8, 6).tri([0, -.09, 0], [0, -.15, .04], [0, -.15, -.04]).tri([0, -.09, 0], [0, -.15, -.04], [0, -.15, .04]).pop(); } P(g, 'fix', L.straw, '#a98c56', .03).rod([0, 0, 0], [0, -.11, 0], .006, 4); };
+
+/* ───────── 메고 안는 것 ───────── */
+const game = (g, o) => { const c = o.c; P(g, 'fix', L.dirt, c, .05); g.push().tr(0, .03, 0); g.ball(0, 0, .02, o.r, o.r * .9, o.l, 12, 9).ball(0, -.03, o.l * .62, o.r * .86, o.r * .9, o.l * .42, 10, 7).ball(0, -.03, -o.l * .62, o.r * .9, o.r * .95, o.l * .42, 10, 7); g.rod([0, -.03, o.l * .85], [0, -.20, o.l + .22], o.r * .42, 8, 0, o.r * .32).ball(0, -.25, o.l + .25, o.r * .36, o.r * .5, o.r * .42, 9, 6); P(g, 'fix', L.dirt, o.d, .05).rod([0, -.27, o.l + .26], [0, -.40, o.l + .31], o.r * .26, 7, 3, o.r * .18); for (const q of [1, -1]) for (const z of [o.l * .7, -o.l * .7]) { P(g, 'fix', L.dirt, c, .05).rod([q * o.r * .55, -.05, z], [q * o.r * .8, -.30 * o.leg, z + .05], .034, 6, 0, .022); P(g, 'fix', L.dirt, o.d, .05).rod([q * o.r * .8, -.30 * o.leg, z + .05], [q * o.r * .7, -.55 * o.leg, z], .022, 6, 1, .015); } g.pop(); };
+Z.CARRY.buck = g => game(g, { c: '#8c6a48', d: '#5f4733', r: .15, l: .40, leg: 1 });
+Z.CARRY.boar = g => game(g, { c: '#51443a', d: '#332b26', r: .19, l: .36, leg: .6 });
+Z.CARRY.bask = g => { P(g, 'fix', L.straw, '#b08d52', .04).lathe(0, 0, [[.001, 0], [.13, 0], [.185, .10], [.20, .17], [.19, .17], [.175, .11]], 14); for (let i = 0; i < 16; i++) { const a = i * 2.4, r = Math.sqrt(i / 16) * .15; P(g, 'fix', L.grass, i % 4 ? '#6f9448' : '#8fae56', .05).ball(Math.cos(a) * r, .17 + (i % 3) * .012, Math.sin(a) * r, .045, .035, .045, 6, 4); } for (let i = 0; i < 9; i++) { const a = i * 2.1 + .4, r = .04 + (i % 3) * .045; P(g, 'fix', L.paint, i % 2 ? '#a5322c' : '#5a2f55', .4).ball(Math.cos(a) * r, .205, Math.sin(a) * r, .016, .016, .016, 6, 4); } };
+
+/* ───────── 들짐승. 뼈는 rig.js의 개와 같다 ───────── */
+const beast = o => r => {
+  const c = o.c, d = o.d; r.set('fix', L.dirt, c, .05, 0).loft('z', o.body.map(a => a.concat([0])), 12, { c0: 1, c1: 1 }); if (o.belly) { const g = G(); P(g, 'fix', L.dirt, o.belly, .05).ball(0, o.by, -.02, o.bw, .05, o.bl, 10, 6); r.solid(g, 0); }
+  if (o.more) { const g = G(); o.more(g); r.solid(g, 0); } const h = G(); P(h, 'fix', L.dirt, c, .05); o.head(h); r.solid(h, 3);
+  for (const [b, x, z] of [[4, o.lx, o.zf], [7, -o.lx, o.zf], [10, o.lx, o.zb], [13, -o.lx, o.zb]]) { const g = G(), k = z > 0 ? 0 : -o.bend; P(g, 'fix', L.dirt, c, .05).rod([x, o.ly, z], [x * 1.05, o.ly * .48, z + k], o.t0, 8, 1, o.t1); P(g, 'fix', L.dirt, d, .05).rod([x * 1.05, o.ly * .5, z + k], [x * 1.05, .05, z + k * .3], o.t1, 7, 1, o.t1 * .72); P(g, 'fix', L.paint, '#221a14', .3).ball(x * 1.05, .028, z + k * .3 + .01, o.t1 * .95, .03, o.t1 * 1.25, 7, 4); r.solid(g, b); }
+  const t = G(); o.tail(t); r.solid(t, 16);
+};
+const eyes = (h, x, y, z, s) => { for (const q of [1, -1]) P(h, 'fix', L.paint, '#15100c', .8).ball(q * x, y, z, s, s, s, 6, 4); };
+const ears = (h, x, y, z, w, l, a, c) => { for (const q of [1, -1]) P(h, 'fix', L.dirt, c, .05).push().tr(q * x, y, z).rz(-q * a).rx(-.25).ball(0, l * .5, 0, w, l * .55, w * .45, 7, 5).pop(); };
+const DEER = ant => beast({ c: '#8c6a48', d: '#6b5138', belly: '#cdbb9c', by: .585, bw: .10, bl: .28, lx: .085, zf: .27, zb: -.30, ly: .66, bend: .05, t0: .062, t1: .026,
+  body: [[-.50, .02, .03, .03, 0, .77], [-.46, .10, .11, .12, 0, .745], [-.30, .135, .145, .15, 0, .735], [-.05, .13, .135, .165, 0, .72], [.20, .135, .15, .165, 0, .73], [.34, .10, .125, .12, 0, .765], [.42, .04, .05, .05, 0, .80]],
+  head(h) { h.rod([0, .78, .32], [0, 1.16, .50], .088, 10, 1, .055).ball(0, 1.19, .54, .062, .066, .085, 11, 8).rod([0, 1.185, .58], [0, 1.145, .73], .047, 9, 3, .030); P(h, 'fix', L.paint, '#1c1613', .6).ball(0, 1.145, .745, .020, .016, .012, 7, 4); eyes(h, .055, 1.205, .575, .011); ears(h, .05, 1.225, .505, .028, .12, .95, '#80603f'); if (ant) { P(h, 'fix', L.bark, '#8d7453', .2); for (const q of [1, -1]) h.rod([q * .03, 1.24, .52], [q * .09, 1.40, .46], .012, 6, 1, .010).rod([q * .09, 1.40, .46], [q * .12, 1.58, .50], .010, 6, 3, .004).rod([q * .07, 1.34, .48], [q * .08, 1.44, .58], .008, 5, 3, .003).rod([q * .10, 1.46, .47], [q * .20, 1.55, .44], .008, 5, 3, .003); } },
+  tail(t) { P(t, 'fix', L.dirt, '#efe4cf', .05).ball(0, .775, -.50, .045, .065, .035, 8, 6); } });
+Z.PETS.deer = DEER(1); Z.PETS.doe = DEER(0);
+Z.PETS.boar = beast({ c: '#5a4b40', d: '#3a302a', lx: .10, zf: .24, zb: -.28, ly: .36, bend: .03, t0: .065, t1: .034,
+  body: [[-.50, .03, .04, .04, 0, .47], [-.44, .12, .13, .13, 0, .46], [-.22, .175, .19, .18, 0, .45], [.04, .19, .22, .19, 0, .46], [.26, .17, .22, .18, 0, .48], [.38, .12, .15, .13, 0, .49], [.44, .05, .06, .06, 0, .48]],
+  head(h) { h.rod([0, .50, .32], [0, .44, .56], .135, 11, 1, .085).rod([0, .44, .54], [0, .36, .76], .08, 10, 1, .042); P(h, 'fix', L.paint, '#6b4d44', .3).cyl(0, .345, .762, .038, .038, .012, 9, 3); eyes(h, .075, .48, .58, .010); ears(h, .075, .54, .48, .030, .09, .5, '#3a302a'); for (const q of [1, -1]) P(h, 'fix', L.paint, '#e8dfc8', .5).rod([q * .045, .36, .69], [q * .068, .43, .71], .009, 5, 1, .003); },
+  more(g) { P(g, 'fix', L.straw, '#2b241f', .05); for (let i = 0; i < 11; i++) g.rod([0, .62 - Math.abs(i - 4) * .004, .36 - i * .062], [0, .70 - i * .005, .31 - i * .062], .022, 4, 0, .004); },
+  tail(t) { P(t, 'fix', L.dirt, '#3a302a', .05).rod([0, .50, -.48], [.02, .34, -.54], .012, 5, 3, .016); } });
+Z.PETS.hare = r => {
+  const c = '#97795a'; r.set('fix', L.cloth, c, .05, 0).loft('z', [[-.17, .02, .03, .03, 0, .12], [-.14, .062, .075, .06, 0, .125], [-.04, .075, .085, .07, 0, .13], [.06, .058, .06, .055, 0, .125], [.11, .03, .035, .035, 0, .135]].map(a => a.concat([0])), 11, { c0: 1, c1: 1 });
+  const h = G(); P(h, 'fix', L.cloth, c, .05).ball(0, .195, .135, .044, .046, .056, 10, 7).rod([0, .14, .08], [0, .18, .12], .042, 8, 3, .036); eyes(h, .037, .205, .158, .008); ears(h, .018, .225, .11, .016, .13, .14, '#9a744e'); P(h, 'fix', L.paint, '#5a3a34', .4).ball(0, .19, .19, .008, .006, .005, 5, 3); r.solid(h, 3);
+  for (const [b, x, z] of [[4, .03, .07], [7, -.03, .07], [10, .045, -.09], [13, -.045, -.09]]) { const g = G(); P(g, 'fix', L.cloth, z > 0 ? c : '#9f7850', .05); z > 0 ? g.rod([x, .11, z], [x, .012, z + .01], .018, 6, 3, .012) : g.ball(x, .085, z, .034, .05, .055, 8, 6).rod([x, .02, z - .03], [x, .016, z + .07], .015, 6, 3); r.solid(g, b); }
+  const t = G(); P(t, 'fix', L.cloth, '#f2ecdf', .05).ball(0, .145, -.18, .030, .030, .028, 8, 6); r.solid(t, 16);
+};
+const four = (y, hy, hz, lx, ly, zf, zb, ty, tz) => ({ 0: [0, y, 0], 3: [0, hy, hz], 4: [lx, ly, zf], 7: [-lx, ly, zf], 10: [lx, ly, zb], 13: [-lx, ly, zb], 16: [0, ty, tz] });
+Z.PB.deer = Z.PB.doe = four(.72, .80, .34, .085, .66, .27, -.30, .80, -.47); Z.PB.boar = four(.45, .50, .34, .10, .36, .24, -.28, .50, -.47); Z.PB.hare = four(.12, .15, .09, .035, .11, .07, -.09, .145, -.16);
+/* h 몸 높이, ph 한 걸음, rn 뛸 때 한 걸음, v 걷기, run 뛰기, g 풀 뜯을 때 고개 */
+Z.BEAST = { deer: { h: .70, ph: 1.1, rn: 2.5, v: .55, run: 7.4, g: 1.75, n: '사슴', load: 'buck', food: 7 }, doe: { h: .70, ph: 1.1, rn: 2.5, v: .55, run: 7.4, g: 1.75, n: '사슴', load: 'buck', food: 7 }, boar: { h: .44, ph: .8, rn: 1.6, v: .5, run: 4.8, g: .55, n: '멧돼지', load: 'boar', food: 6 }, hare: { h: .12, ph: .5, rn: 1.3, v: .6, run: 6.0, g: .5, n: '토끼', load: '', food: 2, hop: 1 } };
+
+/* ───────── 세워 두는 것 ───────── */
+Z.kind('arw', g => T.arrow(g), { min: .5, cast: 0 });
+Z.kind('spr', g => { g.push().rx(HP); T.spear(g); g.pop(); }, { min: .5, cast: 0 });
+/* 불가에 꽂아 굽는 꼬치 */
+Z.kind('skew0', g => { g.push().rx(-.5); g.set(L.bark, '#8a6a44', .05).rod([0, -.05, 0], [0, .86, 0], .011, 5, 3, .007); for (let i = 0; i < 4; i++) g.set(L.dirt, ['#7a4a2c', '#94623a', '#63391f'][i % 3], .25).ball(0, .46 + i * .095, 0, .058, .05, .058, 8, 6); g.pop(); }, { min: .9 });
+/* 가죽을 펴서 말리는 틀 */
+Z.kind('hide0', g => { for (const q of [-1, 1]) C.log(g, [q * .78, 0, 0], [q * .72, 1.75, -.1], .04, q + 3, '#8a6f50'); C.log(g, [-.9, 1.62, -.09], [.9, 1.64, -.09], .036, 5, '#8a6f50'); C.log(g, [-.86, .32, -.02], [.86, .30, -.02], .034, 6, '#8a6f50'); const S = [[0, 1.5], [.2, 1.42], [.5, 1.5], [.46, 1.22], [.36, .95], [.44, .66], [.54, .46], [.24, .55], [0, .46], [-.24, .55], [-.54, .46], [-.44, .66], [-.36, .95], [-.46, 1.22], [-.5, 1.5], [-.2, 1.42]], z = y => -.005 - y * .05; for (let i = 0; i < S.length; i++) { const a = S[i], b = S[(i + 1) % S.length]; g.set(L.dirt, '#b98d5e', .06).tri([0, .98, z(.98) + .03], [b[0], b[1], z(b[1])], [a[0], a[1], z(a[1])]); g.set(L.dirt, '#8f6740', .05).tri([0, .98, z(.98) + .02], [a[0], a[1], z(a[1]) - .01], [b[0], b[1], z(b[1]) - .01]); if (i % 2 === 0 || Math.abs(a[0]) > .45) { const y = a[1] > 1.2 ? 1.62 : a[1] < .7 ? .32 : a[1]; g.set(L.burlap, '#6d5a3c', .02).rod([a[0], a[1], z(a[1])], a[1] > 1.2 || a[1] < .7 ? [a[0] * 1.15, y, z(y)] : [Math.sign(a[0]) * .75, a[1], z(a[1])], .006, 3); } } }, { min: 1.2 });
+/* 빨랫줄: 0 삼베와 무명, 1 물들인 천 */
+const line = CO => g => { for (const q of [-1, 1]) C.log(g, [q * 1.7, 0, 0], [q * 1.66, 1.95, 0], .04, q + 7, '#8a6f50'); const Y = x => 1.86 - .10 * (1 - x * x / 2.75); let p = null; for (let i = 0; i <= 10; i++) { const x = -1.66 + i * .332, q = [x, Y(x), 0]; if (p) g.set(L.burlap, '#8c7448', .02).rod(p, q, .008, 3); p = q; } CO.forEach((c, i) => { const x0 = -1.5 + i * .62, w = .46 + hs(i, 3) * .08, h = .85 + hs(i, 5) * .35, n = 4, A = [[], [], []]; for (let k = 0; k <= n; k++) { const x = x0 + w * k / n, f = Math.sin(k * 2.2 + i) * .035; A[0].push([x, Y(x) + .005, 0]); A[1].push([x, Y(x) - h * .5, .02 + f]); A[2].push([x, Y(x) - h, .03 + f * 1.6]); } g.set(L.cloth, c, .04); C.strip(g, A[2], A[1]); C.strip(g, A[1], A[0]); C.strip(g, A[2], A[1], 1); C.strip(g, A[1], A[0], 1); }); };
+Z.kind('line0', line(['#e9e2cf', '#d8cba8', '#efe9da', '#cdbd95', '#e4dcc6']), { min: 1.2 }); Z.kind('line1', line(['#b9473c', '#e9e2cf', '#3f6a8c', '#d9a441', '#6f8f5a']), { min: 1.2 });
+
+/* ───────── 짐승 무리와 사냥 ───────── */
+const WANT = [['deer', 'hare', 'boar', 'deer'], ['deer', 'hare', 'boar'], ['deer', 'hare'], [], []], HEADS = { deer: 5, hare: 4, boar: 3 };
+Z.Wild = class {
+  constructor(F) { this.F = F; this.T = F.town; this.W = F.W; this.M = F.M; this.H = []; this.pid = 9500; this.shots = []; this.meat = 5; this.sk = []; this.patch = []; this.ck = -1; }
+  get on() { return this.H.length > 0; }
+  /* 불가에서 고기를 구울 수 있는가: 가운데에 모닥불이 있을 때만 */
+  get fire() { const T = this.T; return T.era < 3 && T.seatK !== 1.75 && T.main && !T.main.off; }
+  open(x, z, r) { let n = 0, m = 0; for (let a = -r; a <= r; a += 2) for (let b = -r; b <= r; b += 2) { m++; if (this.F.free(x + a, z + b)) n++; } return n / m; }
+  /* 무리가 머물 만한 곳: 집에서 조금 떨어진 숲가의 빈 땅 */
+  spots() {
+    const T = this.T, U = T.slots.filter(s => s.want), F = T.fields(), nav = this.F.nav, c0 = nav.comp[nav.open(cell(0, 6), 6)], O = []; if (!U.length) return O;
+    for (let x = -102; x <= 72; x += 6) for (let z = -104; z <= 106; z += 6) { const i = cell(x, z); if (i < 0 || !nav.pw[i] || nav.comp[i] !== c0) continue; let d = 999; for (const s of U) d = Math.min(d, hyp(s.lx - x, s.lz - z)); if (d < 11 || d > 60) continue; if (F.some(f => x > f.x0 - 8 && x < f.x1 + 8 && z > f.z0 - 8 && z < f.z1 + 8)) continue; if (Math.abs(x) < 9 && z > 50) continue; let t = 0; for (const q of this.M.trees) if (!q.gone && hyp(q.x - x, q.z - z) < 11) t++; const o = this.open(x, z, 6); if (o < .55) continue; O.push({ x, z, d, t, o, s: o * 14 - Math.max(0, t - 1) * 1.7 - (t ? 0 : 3) + hs(x, z) * 2 }); } return O;
+  }
+  sync() {
+    const T = this.T, want = WANT[clamp(T.era, 0, 4)], n = T.slots.reduce((a, s) => a + (s.want ? 1 : 0), 0), key = T.era + ':' + n + ':' + T.fields().length; if (key === this.ck) return; if (this.F.nav.dirty) return; this.ck = key; const O = this.spots(), far = (q, L, r) => L.every(o => hyp(o.x - q.x, o.z - q.z) > r), best = (L, f, near) => L.map(q => [q.s - Math.abs(q.d - near) * .55, q]).filter(a => f(a[1])).sort((a, b) => b[0] - a[0])[0];
+    const keep = []; want.forEach((k, i) => { let h = this.H[i]; const ok = h && h.k === k && O.some(q => hyp(q.x - h.x, q.z - h.z) < 7 && q.d > 14); if (!ok) { const b = best(O, q => q.d > 16 && far(q, keep, 44), 21) || best(O, q => far(q, keep, 24), 24); if (!b) return; if (h && h.k === k) { h.x = b[1].x; h.z = b[1].z; } else { if (h) this.clear(h); h = this.herd(k, b[1].x, b[1].z); } } h.i = i; keep.push(h); }); for (const h of this.H) if (!keep.includes(h)) this.clear(h); this.H = keep;
+    this.patch = []; for (let i = 0; i < 6; i++) { const b = best(O, q => far(q, this.patch, 30), 14); if (!b) break; this.patch.push({ i, x: b[1].x, z: b[1].z }); }
+  }
+  herd(k, x, z) { const h = { k, x, z, A: [], i: 0 }; for (let i = 0; i < HEADS[k]; i++) { const s = this.F.spot(x, z, 0, 6), q = { id: this.pid++, wild: 1, k: k === 'deer' && i > 0 ? 'doe' : k, h, x: s[0], z: s[1], a: R() * 6.28, b: -1, f: 0, v: 0, y: 0, pose: 'graze', st: 'calm', T: R() * 6, tx: 0, tz: 0, mark: 0, mt: 0, hide: 0 }; h.A.push(q); this.W.pets.push(q); } return h; }
+  clear(h) { for (const q of h.A) { const i = this.W.pets.indexOf(q); if (i >= 0) this.W.pets.splice(i, 1); } }
+
+  /* ───── 짐승의 하루(0.2초마다) ───── */
+  step() {
+    const W = this.W, tk = W.tick; if (tk % 15 === 0) this.sync(); const h = this.F.hour, night = h > 19.6 || h < 5.4, E = this.T.view.fp;
+    for (const H of this.H) for (const q of H.A) {
+      if (q.st === 'gone') { if ((q.T -= .2) <= 0) this.back(q); continue; } if (q.st === 'down') { if ((q.T -= .2) <= 0) { q.hide = 1; q.st = 'gone'; q.T = rr(20, 50); } continue; }
+      if (q.st === 'calm' && (tk + q.id) % 3 === 0) { if (E && hyp(E.x - q.x, E.z - q.z) < 6.5) this.flee(H, E.x, E.z); else for (const p of W.P) if (p.b === -1 && Math.abs(p.x - q.x) < 5 && Math.abs(p.z - q.z) < 5 && !(p.do && p.do.hunt)) { this.flee(H, p.x, p.z); break; } }
+      const B = Z.BEAST[q.k]; if ((q.T -= .2) <= 0) { if (q.st === 'flee') { q.st = 'calm'; q.v = 0; q.pose = 'look'; q.T = rr(1.5, 4); } else if (q.v) { q.v = 0; q.pose = night ? 'lie' : R() < .78 ? 'graze' : 'look'; q.T = q.pose === 'look' ? rr(1, 3) : rr(5, 12); } else if (night && hyp(q.x - H.x, q.z - H.z) < 9) { q.pose = 'lie'; q.T = rr(6, 14); } else { const s = this.F.spot(H.x, H.z, .5, 7); q.tx = s[0]; q.tz = s[1]; q.v = B.v * (hyp(q.x - H.x, q.z - H.z) > 12 ? 2.6 : 1); q.pose = 'walk'; q.T = 30; } }
+      if (q.v) this.go(q, q.v * .2);
+    }
+  }
+  go(q, s) { let dx = q.tx - q.x, dz = q.tz - q.z, d = hyp(dx, dz); if (d < s + .05) { q.T = 0; return; } dx /= d; dz /= d; const F = this.F; for (const a of [0, .5, -.5, 1.1, -1.1, 1.8, -1.8]) { const c = Math.cos(a), n = Math.sin(a), x = dx * c + dz * n, z = dz * c - dx * n; if (F.free(q.x + x * (s + .5), q.z + z * (s + .5))) { q.x += x * s; q.z += z * s; q.a = Math.atan2(x, z); return; } } q.T = 0; }
+  /* 놀란 무리는 마을 바깥쪽으로 달아났다가 돌아온다 */
+  flee(H, x, z) { const l = hyp(H.x, H.z) || 1; for (const q of H.A) { if (q.st !== 'calm') continue; let dx = q.x - x, dz = q.z - z; const d = hyp(dx, dz) || 1; if (d > 30) continue; dx = dx / d + H.x / l * .5 + rr(-.25, .25); dz = dz / d + H.z / l * .5 + rr(-.25, .25); const m = hyp(dx, dz) || 1, D = rr(13, 20), B = Z.BEAST[q.k]; q.tx = clamp(q.x + dx / m * D, -112, 96); q.tz = clamp(q.z + dz / m * D, -112, 112); q.v = B.run * rr(.85, 1.05); q.st = 'flee'; q.pose = 'run'; q.T = D / q.v + .4; } }
+  /* 사라진 자리는 숲에서 걸어 나온 새 짐승이 채운다 */
+  back(q) { const H = q.h, l = hyp(H.x, H.z) || 1, s = this.F.spot(clamp(H.x + H.x / l * 18, -112, 92), clamp(H.z + H.z / l * 18, -112, 112), 0, 8); q.x = s[0]; q.z = s[1]; q.hide = 0; q.st = 'calm'; q.mark = 0; const t = this.F.spot(H.x, H.z, 0, 6); q.tx = t[0]; q.tz = t[1]; q.v = Z.BEAST[q.k].v * 1.6; q.pose = 'walk'; q.T = 40; }
+
+  /* ───── 사냥꾼 ───── */
+  hunter(p) { const e = this.T.era, s = [.15, .09, .05][e]; return s && p.age > 16 && p.age < 60 && hs(p.i + 1, 57) < s; }
+  plan(p) {
+    if (!this.H.length) return null; const K = this.H.map(h => [h, 0]); let n = 0; for (const q of this.W.P) if (q !== p && q.do && q.do.hunt) { n++; const e = K.find(a => a[0] === q.do.hunt.h); if (e) e[1]++; } if (n >= 16) return null; K.sort((a, b) => a[1] - b[1] || hs(p.i, 3) - .5); const h = K[0][1] < 4 ? K[0][0] : null; if (!h) return null; const w = h.k === 'boar' || p.w > .78 ? 'spear' : 'bow', d = this.F.door(p), a = Math.atan2(d[0] - h.x, d[1] - h.z) + rr(-.8, .8); let x = h.x + Math.sin(a) * 15, z = h.z + Math.cos(a) * 15; if (!this.F.free(x, z)) [x, z] = this.F.spot(h.x, h.z, 11, 16);
+    return { hub: this.F.hub('herd' + h.i, h.x, h.z), x, z, pose: 'look', t: rr(.8, 2.4), fx: h.x, fz: h.z, tool: w, say: '사냥 나가기', hunt: { h, s: 'find', n: 0, w } };
+  }
+  find(p, H) {
+    const bow = H.w === 'bow', t = this.W.t; let b = null, bd = 42; for (const q of H.h.A) { if (q.st !== 'calm' || q.mark && q.mark !== p.id && t - q.mt < 26) continue; const d = hyp(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; b = q; } } if (!b) return ++H.n > 5 ? null : { stay: 1, x: p.x, z: p.z, pose: 'look', t: rr(2, 4), tool: H.w, fx: H.h.x, fz: H.h.z, say: '사냥감 찾기', hunt: H };
+    b.mark = p.id; b.mt = t; const r = bow ? rr(8.5, 10.5) : rr(5.6, 6.8), d = Math.max(.1, bd), F = this.F; let x = b.x + (p.x - b.x) / d * r, z = b.z + (p.z - b.z) / d * r; if (bd < r + 1 && F.nav.straight(p.x, p.z, b.x, b.z)) { x = p.x; z = p.z; } else if (!F.free(x, z)) [x, z] = F.spot(b.x, b.z, r - 1, r + 1.5); H.s = 'shoot'; H.q = b; return { stay: x === p.x ? 1 : 0, x, z, pose: bow ? 'draw' : 'aimsp', t: bow ? rr(1.5, 2.3) : rr(1.1, 1.7), walk: 'sneak', slow: 1, tool: H.w, dtool: bow ? 'bowd' : 'spear', fx: b.x, fz: b.z, say: '사냥감에 다가가기', hunt: H };
+  }
+  /* 하나가 끝나면 다음에 할 일. 없으면 사냥이 끝난 것 */
+  next(p, D) {
+    const H = D.hunt, bow = H.w === 'bow', F = this.F, q = H.q;
+    switch (H.s) {
+      case 'find': return this.find(p, H);
+      case 'shoot': { if (!q || q.st !== 'calm' || hyp(q.x - p.x, q.z - p.z) > (bow ? 17 : 10)) { H.s = 'find'; return ++H.n > 5 ? null : this.find(p, H); } p.a = Math.atan2(q.x - p.x, q.z - p.z); this.shoot(p, q, bow, H); H.s = 'watch'; return { stay: 1, x: p.x, z: p.z, pose: bow ? 'loose' : 'cast', t: 1.1, tool: bow ? 'bow' : null, dtool: bow ? 'bow' : null, fx: q.x, fz: q.z, say: '사냥하기', hunt: H }; }
+      case 'watch': { if (q && q.st === 'down' && q.by === p.id) { H.s = 'take'; const s = F.spot(q.x, q.z, .7, .95); return { x: s[0], z: s[1], pose: 'squat', t: 2.2, run: 1, fx: q.x, fz: q.z, tool: bow ? 'bow' : 'spear', dtool: null, bk: '', say: '잡은 ' + Z.BEAST[q.k].n + ' 챙기기', hunt: H }; } H.s = 'find'; return ++H.n > 4 ? null : { stay: 1, x: p.x, z: p.z, pose: 'look', t: rr(4, 7), tool: H.w, fx: H.h.x, fz: H.h.z, say: '사냥감 찾기', hunt: H }; }
+      case 'take': { if (!q || q.st !== 'down') return null; q.hide = 1; q.st = 'gone'; q.T = rr(25, 60); H.k = q.k; return this.haul(p, H); }
+      case 'give': { const B = Z.BEAST[H.k]; this.meat = Math.min(18, this.meat + B.food); H.s = 'end'; if (!this.fire) return null; const a = Math.atan2(p.x, p.z); return { x: Math.sin(a) * 2.25, z: Math.cos(a) * 2.25, pose: 'roast', t: rr(12, 20), fx: 0, fz: 0, tool: null, dtool: 'skew', say: '고기 굽기', hunt: H }; }
+    } return null;
+  }
+  /* 잡은 것을 메고 마을로 */
+  haul(p, H) { const F = this.F, B = Z.BEAST[H.k], rk = this.T.X && this.T.X.on.get('고기 건조대'), st = this.T.spots.store, say = '잡은 ' + B.n + ' 나르기'; H.s = 'give'; let hub, s, fx = 0, fz = 0; if (rk && rk.p > .9 && R() < .4) { const a = rk.o.at[0]; hub = F.hub('rack', a[0], a[1] + 1.8); s = F.spot(a[0], a[1] + 1.9, 0, 1.2); fx = a[0]; fz = a[1]; } else if (this.fire) { const a = rr(0, 6.28); hub = F.hub('fire', 0, 0); s = F.apart(p, () => { const a = R() * 6.28, r = rr(2.2, 3); return [Math.sin(a) * r, Math.cos(a) * r]; }, .9) || F.spot(0, 0, 2.2, 3.4); } else { hub = F.hub('store', st[0], st[1]); s = F.heap(p); } return { hub, x: s[0], z: s[1], fx, fz, pose: 'drop', t: 1.3, walk: B.load ? 'log' : 'pail', load: B.load || 'sack', tool: B.load ? null : 'hareh', dtool: B.load ? null : 'hareh', bk: H.w === 'bow' ? 'bow' : '', say, hunt: H }; }
+  /* 처음 화면: 몇은 벌써 잡아서 돌아오는 길이다 */
+  settle(p, D) { const F = this.F, H = D.hunt; F.begin(p, D); p.x = D.x; p.z = D.z; if (R() < .42) { H.k = H.h.A[0].k; const E = this.haul(p, H), w = E.hub.from(D.x, D.z); if (w && w.length > 1) { F.begin(p, E); const u = rr(.15, .92) * (w.length - 1), k = Math.floor(u), f = u - k; p.x = mix(w[k][0], w[k + 1][0], f); p.z = mix(w[k][1], w[k + 1][1], f); p.path = w.slice(k + 1).concat([[E.x, E.z]]); p.pi = 0; return; } H.s = 'find'; F.begin(p, D); } F.act(p); p.T *= R(); }
+
+  /* ───── 날아가는 화살과 창 ───── */
+  shoot(p, q, bow, H) { const hit = R() < (q.k === 'hare' ? .55 : .72), a = Math.atan2(q.x - p.x, q.z - p.z), c = Math.cos(a), s = Math.sin(a), gy = (x, z) => this.T.view.ground.y(x, z), d = hyp(q.x - p.x, q.z - p.z), B = Z.BEAST[q.k], e = hit ? 0 : rr(1.1, 2.4), o = hit ? 0 : rr(.5, 1.1) * (R() < .5 ? 1 : -1), x0 = p.x + s * .7, z0 = p.z + c * .7, x1 = q.x + s * e + c * o, z1 = q.z + c * e - s * o, y0 = gy(p.x, p.z) + (bow ? 1.42 : 1.6), y1 = gy(x1, z1) + (hit ? B.h : .06), k = this.T.kit.add(bow ? 'arw' : 'spr', x0, z0, a, { y: y0, dirt: 0 }); k.fix = 1; this.shots.push({ k, q, hit, by: p.id, x0, y0, z0, x1, y1, z1, a, t: 0, T: d / (bow ? 27 : 15), up: bow ? .35 : .6, H: H.h, end: 0 }); }
+  /* 그리는 순간마다 */
+  update(dt) {
+    const K = this.T.kit; for (let i = this.shots.length - 1; i >= 0; i--) { const s = this.shots[i]; if (s.end) { if ((s.end -= dt) <= 0) { K.del(s.k); this.shots.splice(i, 1); } continue; } s.t += dt; const u = Math.min(1, s.t / s.T), D = hyp(s.x1 - s.x0, s.z1 - s.z0), vy = (s.y1 - s.y0) + s.up * 4 * (1 - 2 * u); s.k.rx = -Math.atan2(vy, D); K.move(s.k, mix(s.x0, s.x1, u), mix(s.z0, s.z1, u), s.a, mix(s.y0, s.y1, u) + s.up * 4 * u * (1 - u)); if (u >= 1) { if (s.hit && s.q.st !== 'gone') { const q = s.q; q.st = 'down'; q.v = 0; q.pose = 'down'; q.T = 30; q.by = s.by; K.del(s.k); this.shots.splice(i, 1); } else { s.end = 9; Z.event(this.W, 'dust', s.x1, s.z1, { s: .25 }); } this.flee(s.H, s.x0, s.z0); } }
+    const n = this.fire ? Math.min(8, Math.ceil(this.meat / 2)) : 0; if (n !== this.sn) { this.sn = n; while (this.sk.length > n) K.del(this.sk.pop()); while (this.sk.length < n) { const i = this.sk.length, a = (i * 3 % 8) / 8 * 6.283 + .2; this.sk.push(K.add('skew0', Math.sin(a) * 1.52, Math.cos(a) * 1.52, a, { dirt: .05 })); } }
+  }
+  take() { if (this.meat < 1) return 0; this.meat -= .3; return 1; }
+};
+})(window.Z = window.Z || {});
 </script>
 <script>
 /* world.js: 마을 세상의 뼈대. 시간, 땅, 사람 목록만 갖는다. 얼마나 자라는지는 여기서 정하지 않는다(규칙/village-core.js의 몫). */
@@ -3426,7 +3605,6 @@ Z.makeWorld = seed => {
 /* 일어난 일을 그림(fx.js)에 알린다 */
 Z.event = (W, k, x, z, o) => { const L = W.x.fx; L.push(Object.assign({ n: ++W.x.fid, k, x, z }, o)); if (L.length > 200) L.splice(0, 100); };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* folk.js: 주민의 하루. 밭 갈고, 물 긷고, 나무하고, 집 짓고, 불가에서 쉬고, 밤이면 집에 들어간다. 몇 명이 무엇을 하는지는 state.json의 split을 따른다. */
@@ -3452,7 +3630,7 @@ class Hub {
 const DN = [1, -1, N, -N, N + 1, N - 1, -N + 1, -N - 1], DA = [0, 0, 0, 0, 1, -1, 1, -1], DB = [0, 0, 0, 0, N, N, -N, -N];
 
 Z.Folk = class {
-  constructor(W, town) { this.W = W; this.M = W.x.M; this.nav = W.x.nav; this.town = town; this.H = new Map(); this.names = []; this.tick = 0; this.acc = 0; this.count = 0; this.real = 0; this.spent = 0; this.gate = []; this.split = { live: .6, gather: .2, build: .05, rest: .15 }; this.clap = null; this.party = 0; town.folk = this; }
+  constructor(W, town) { this.W = W; this.M = W.x.M; this.nav = W.x.nav; this.town = town; this.H = new Map(); this.names = []; this.tick = 0; this.acc = 0; this.count = 0; this.real = 0; this.spent = 0; this.gate = []; this.split = { live: .6, gather: .2, build: .05, rest: .15 }; this.clap = null; this.party = 0; town.folk = this; this.wild = Z.Wild ? new Z.Wild(this) : null; }
   hub(key, x, z, r) { let h = this.H.get(key); if (!h || Math.abs(h.x - x) + Math.abs(h.z - z) > 1) this.H.set(key, h = new Hub(this, key, x, z, r)); return h; }
   near(x, z, D) { const c = Math.floor(x + HALF), r = Math.floor(z + HALF); for (let R0 = 0; R0 < 5; R0++) { let b = -1, bd = INF; for (let y = r - R0; y <= r + R0; y++) for (let q = c - R0; q <= c + R0; q++) { if (Math.max(Math.abs(y - r), Math.abs(q - c)) !== R0 || q < 0 || y < 0 || q >= N || y >= N) continue; const i = y * N + q; if (D[i] < bd) { bd = D[i]; b = i; } } if (b >= 0) return b; } return -1; }
   free(x, z) { const i = cell(x, z); return i >= 0 && this.nav.pw[i] > 0; }
@@ -3470,10 +3648,10 @@ Z.Folk = class {
   /* 시대가 바뀌면 옷도 한 사람씩 바뀐다 */
   wearNow(i) { const e = this.town.look(), k = Math.floor(e), f = e - k; return k + (hs(i + 1, 21) < f ? 1 : 0); }
   set(n, now) {
-    this.real = n; const show = Math.min(MAXP, n), P = this.W.P, was = P.filter(p => !p.leave).length; if (show > was) { for (let i = was; i < show; i++) { let p = P.find(q => q.i === i); if (p) { p.leave = 0; continue; } p = this.make(i); P.push(p); if (now) p.st = 'new'; else if (i - was < 14) { p.st = 'wait'; p.T = (i - was) * .55; p.fresh = this.W.t; } else p.st = 'in'; } P.sort((a, b) => a.i - b.i); } else for (const p of P) if (p.i >= show && !p.leave) p.leave = 1;
+    if (now) this.ready(); this.real = n; const show = Math.min(MAXP, n), P = this.W.P, was = P.filter(p => !p.leave).length; if (show > was) { for (let i = was; i < show; i++) { let p = P.find(q => q.i === i); if (p) { p.leave = 0; continue; } p = this.make(i); P.push(p); if (now) p.st = 'new'; else if (i - was < 14) { p.st = 'wait'; p.T = (i - was) * .55; p.fresh = this.W.t; } else p.st = 'in'; } P.sort((a, b) => a.i - b.i); } else for (const p of P) if (p.i >= show && !p.leave) p.leave = 1;
     if (!now && n > (this.last || 0) && show === was) this.guests = Math.min(8, (this.guests || 0) + Math.min(5, n - this.last)); this.last = n; this.homes(); if (now) for (const p of P) { this.settle(p); }
   }
-  homes() { const S = this.town.lived(), P = this.W.P, n = P.length; for (let i = 0; i < n; i++) { const p = P[i]; p.home = S.length ? S[Math.min(S.length - 1, Math.floor(i * S.length / n))] : null; } }
+  homes() { const S = this.town.lived(), P = this.W.P, n = P.length; for (let i = 0; i < n; i++) { const p = P[i]; p.home = S.length ? S[Math.min(S.length - 1, Math.floor(i * S.length / n))] : null; } /* 한집에서 몇째인가: 둘러앉을 자리를 나눈다 */ const K = new Map(); for (const p of P) { const k = K.get(p.home) || 0; p.hk = k; K.set(p.home, k + 1); } for (const p of P) p.hn = K.get(p.home); }
   /* 새 구독자: 큰길을 따라 마을 입구를 지나 제 집으로 걸어 들어온다 */
   arrive(p, jige) { const L = this.town.LAY, E = L.edge, G = L.gate, x = rr(-1.5, 1.5), d = this.door(p), say = '이사 오는 길'; p.x = E.x + x; p.z = E.z - 14; p.b = -1; this.begin(p, { direct: 1, x: G.x + x, z: G.z - 2, pose: 'wave', t: .9, jige, say, then: { home: 1, from: this.hub('gate', G.x, G.z - 3), x: d[0], z: d[1], pose: 'wave', t: 2.2, jige, say } }); p.path = [[G.x + x, G.z - 2]]; p.pi = 0; p.sp = 1.9; p.fresh = this.W.t; }
   door(p) { const s = p.home; return s ? [s.dx, s.dz] : [this.town.LAY.gate.x + 10 + (p.i % 7) * 1.4, this.town.LAY.gate.z + 8 + (p.i % 5) * 1.3]; }
@@ -3481,22 +3659,53 @@ Z.Folk = class {
   /* ───── 할 일 고르기 ───── */
   group(p) { const s = this.split, h = this.hour; if (p.age < 13) return p.u < .3 ? 'live' : 'rest'; let u = p.u; if ((u -= s.gather) < 0) return p.age > 66 ? 'live' : 'gather'; if ((u -= s.build) < 0) return p.age > 70 ? 'rest' : 'build'; if ((u -= s.rest) < 0) return 'rest'; return h > 11.6 && h < 12.8 && p.w < .4 ? 'eat' : 'live'; }
   /* 하나의 할 일: {곳, 자리, 몸짓, 시간, 다음} */
-  plan(p) {
+  plan(p) { const D = this.plan0(p); return this.party || this.fits(p, D) ? D : this.near1(p); }
+  /* 다녀오면 밤이 되는 먼 일은 시작하지 않는다 */
+  fits(p, D) { if (D.keep || D.hunt && this.sett && this.hour < 13.5) return true; const d = this.door(p); let t = D.t || 0, x = p.x, z = p.z; for (let q = D; q; q = q.then) { t += hyp(q.x - x, q.z - z) * 1.25 / 1.45 + (q === D ? 0 : q.t || 0); x = q.x; z = q.z; } t += hyp(d[0] - x, d[1] - z) * 1.25 / 1.45; if (D.hunt) t += 75; return this.hour + t / 21 < this.bed(p) + .3; }
+  near1(p) { if (this.hour > 16.6) return this.evening(p); if (p.age < 13) return this.byhome(p, pk(['play', 'jump', 'squat']), rr(6, 12), '집 앞에서 놀기'); return R() < .75 ? this.chore(p) : this.byhome(p, pk(['talk', 'squat', 'stretch']), rr(8, 16), '집 앞에서 쉬기'); }
+  /* 집에서 하는 일 */
+  chore(p) {
+    const T = this.town, s = p.home, v = R(), e = T.era; if (e >= 3 || !s) return this.byhome(p, pk(['broom', 'talk', 'look', 'stretch']), rr(8, 16), pk(['집 앞 쓸기', '이웃과 이야기'])); const at = (q, say, pose, t) => { const a = q[2], d = .62, x = q[0] + Math.sin(a) * d, z = q[1] + Math.cos(a) * d; return this.free(x, z) ? { hub: null, x, z, pose, t, fx: q[0], fz: q[1], say } : null; };
+    if (v < .26) return this.cook(p); if (v < .42 && (s.hide || s.line)) { const D = s.hide ? at(s.hide, '가죽 손질', 'scrape', rr(14, 26)) : at(s.line, '빨래 널기', 'hang', rr(8, 15)); if (D && !this.taken(p, D.x, D.z, .8)) return D; } if (v < .6) return this.byhome(p, 'sew', rr(18, 34), '옷 짓기'); if (v < .76) return this.byhome(p, 'chop', rr(12, 24), '장작 패기', { chip: 1 }); if (v < .9) return this.byhome(p, 'broom', rr(10, 18), '마당 쓸기'); return this.byhome(p, 'plant', rr(12, 22), '텃밭 가꾸기');
+  }
+  /* 밥 짓기: 솥이 걸린 화덕이 있는 집 앞으로 간다 */
+  cook(p) { let s = p.home, b = s && s.cook ? s : null, bd = 17; if (s && !b) for (const q of this.town.slots) if (q.cook && q.p > .9) { const d = hyp(q.cook[0] - s.dx, q.cook[1] - s.dz); if (d < bd) { bd = d; b = q; } } if (!b) return this.byhome(p, 'sew', rr(16, 30), '옷 짓기'); const c = b.cook, q = this.apart(p, () => { const a = R() * PI * 2; return [c[0] + Math.sin(a) * .92, c[1] + Math.cos(a) * .92]; }, .8); return q ? { hub: null, x: q[0], z: q[1], pose: 'cook', t: rr(16, 28), fx: c[0], fz: c[1], say: '밥 짓기' } : this.byhome(p, 'chop', rr(12, 22), '장작 패기', { chip: 1 }); }
+  /* 식구끼리 화덕이나 집 앞에 둘러앉는다 */
+  meal(p, pose, t, say) {
+    const s = p.home, T = this.town; if (!s || T.era > 2) return this.byhome(p, pk(['talk', 'stretch', 'look']), t, '집 앞에서 쉬기'); const c = s.cook || [s.dx + Math.sin(s.a) * 1.6, s.dz + Math.cos(s.a) * 1.6], r = s.cook ? 1.2 : .95, n = clamp(p.hn || 4, 4, 7); for (let j = 0; j < 7; j++) { const a = ((p.hk || 0) % n + j * .5) / n * PI * 2 + s.i, x = c[0] + Math.sin(a) * r, z = c[1] + Math.cos(a) * r; if (this.free(x, z)) return { hub: null, x, z, pose, t, fx: c[0], fz: c[1], say }; } return this.byhome(p, 'squat', t, say);
+  }
+  /* 모닥불 가에서 먹기: 구워 둔 고기가 있으면 꼬치를 든다 */
+  crowd() { let n = 0; for (const q of this.W.P) if (q.do && q.do.fe) n++; return n > 34; }
+  feast(p, t) { const w = this.wild, q = this.apart(p, u => { const a = R() * PI * 2, r = rr(2.7, 4.4 + u * 3); return [Math.sin(a) * r, Math.cos(a) * r]; }, .85) || this.ring(0, 0, 3, 8), m = w && w.fire && w.take(); return { hub: this.hub('fire', 0, 0), x: q[0], z: q[1], pose: m ? 'gnaw' : 'meal', t, fx: 0, fz: 0, fe: 1, tool: m ? 'skew' : null, say: m ? '구운 고기 먹기' : '밥 먹기' }; }
+  /* 저녁: 밥을 먹고 집 앞이나 불가에서 쉬다가 어두워지면 들어간다 */
+  evening(p) { const T = this.town, day = Math.floor(this.W.t / 360), fire = T.era < 3 && p.u > .66 && T.seatK !== 1.75; if (T.era > 2) return p.w < .35 && this.hour < 18 ? this.rest(p, 0) : this.byhome(p, pk(['talk', 'look', 'stretch', 'talk']), rr(8, 16), pk(['이웃과 이야기', '집 앞에서 쉬기'])); if (p.sup !== day) { p.sup = day; return fire && !this.crowd() ? this.feast(p, rr(16, 26)) : this.meal(p, 'meal', rr(16, 26), '저녁밥 먹기'); } return fire && p.u > .82 ? this.rest(p, 0, 1) : this.meal(p, 'sit', rr(14, 30), '집 앞에서 쉬기'); }
+  /* 밤새 모닥불을 지키는 몇 사람 */
+  keeper(p) { return this.town.era < 3 && this.town.seatK !== 1.75 && p.age > 19 && p.age < 64 && hs(p.i + 1, 61) < 6 / Math.max(6, this.W.P.length); }
+  keep(p) { const S = this.town.seats(), s = S[(p.i * 5) % S.length]; return { hub: this.hub('fire', 0, 0), x: s[0], z: s[1], pose: 'sit', yo: s[2], t: rr(16, 30), fx: 0, fz: 0, seat: s, keep: 1, say: '모닥불 지키기' }; }
+  /* 산나물과 열매, 물고기 */
+  food(p) {
+    const T = this.town, W = this.wild; if (!W || p.age > 68) return null; if (R() < .55 && W.patch.length) { const q = W.patch[p.i % W.patch.length], s = this.spot(q.x, q.z, 1, 6); return { hub: this.hub('patch' + q.i, q.x, q.z), x: s[0], z: s[1], pose: 'plant', t: rr(9, 15), n: 1, near: { x0: q.x - 7, x1: q.x + 7, z0: q.z - 7, z1: q.z + 7 }, say: pk(['산나물 캐기', '산열매 따기']), back: { pose: 'drop', t: 1.4, walk: 'carry', load: 'bask', say: '나물 나르기' } }; }
+    const z0 = pk([-16, -9, 24, 31]), x = T.LAY.river(z0 + 120) - 120 - 5.5, q = this.apart(p, () => [x + rr(-.5, .5), z0 + rr(-3, 3)], 1.6); return q ? { hub: this.hub('fish' + z0, x - 1, z0), x: q[0], z: q[1], pose: 'angle', t: rr(26, 46), a: PI / 2, tool: 'rod', say: '물고기 잡기', back: { pose: 'squat', t: 3, walk: 'pail', tool: 'fishh', say: '물고기 나르기' } } : null;
+  }
+  plan0(p) {
     const T = this.town, g = this.group(p), kid = p.age < 13, era = T.era, u = R(); p.job = ''; const go = (key, hx, hz, x, z, pose, t, o) => Object.assign({ hub: this.hub(key, hx, hz), x, z, pose, t }, o); const d = this.door(p);
     if (this.party && (p.w < .85)) { const s = this.ring(0, 0, 7, 19); return go('fire', 0, 0, s[0], s[1], pk(['cheer', 'clap', 'sing', 'cheer', 'talk']), rr(9, 20), { fx: 0, fz: 0, say: '잔치' }); }
+    { const h = this.hour; if (this.keeper(p) && (h > 18 || h < 6)) return this.keep(p); if (h > 16.9) return this.evening(p); const day = Math.floor(this.W.t / 360); if (era < 3 && h < 7.6 && p.w < .5 && p.brk !== day) { p.brk = day; return this.meal(p, 'meal', rr(12, 20), '아침밥 먹기'); } if (era < 3 && h > 11.3 && h < 12.9 && p.lun !== day && (g === 'live' || g === 'rest' || g === 'eat') && p.w < .7) { p.lun = day; return p.u > .6 && !this.crowd() ? this.feast(p, rr(14, 24)) : this.meal(p, 'meal', rr(14, 24), '점심밥 먹기'); } if (era < 3 && p.w < .34 && p.sex === 'f' && p.age > 15 && (h > 10 && h < 11.3 || h > 15.6)) return this.cook(p); }
     if (g === 'build') { const q = this.site(p); if (q) return q; }
     if (g === 'gather' || g === 'build' && !T.site()) return this.gather(p);
     if (g === 'eat') { const s = this.ring(0, 0, 3.4, 8); return R() < .5 ? go('fire', 0, 0, s[0], s[1], 'eat', rr(10, 18), { fx: 0, fz: 0, say: '밥 먹기' }) : this.byhome(p, 'eat', rr(10, 18), '밥 먹기'); }
     if (g === 'rest') return this.rest(p, kid);
     if (kid) return u < .5 ? this.water(p) : this.rest(p, 1);
-    if (era < 3 && u < .17) { if (R() < .3 && T.has) { const s = this.ring(0, 0, 1.9, 2.4); return go('fire', 0, 0, s[0], s[1], pk(['cook', 'plant', 'cook']), rr(12, 22), { fx: 0, fz: 0, say: '모닥불 돌보기' }); } return this.rest(p, 0, 1); }
+    if (this.wild && g === 'live' && this.hour > 5.8 && this.hour < 14 && this.wild.hunter(p)) { const q = this.wild.plan(p); if (q && this.fits(p, q)) return q; }
+    if (era < 3 && R() < [.2, .13, .05][era]) { const q = this.food(p); if (q) return q; }
+    if (era < 3 && u < .17) { if (R() < .3 && T.has) { const s = this.apart(p, u => { const a = R() * PI * 2, r = rr(2, 2.5 + u); return [Math.sin(a) * r, Math.cos(a) * r]; }, 1.1) || this.ring(0, 0, 2.4, 4); return go('fire', 0, 0, s[0], s[1], pk(['cook', 'plant', 'cook']), rr(12, 22), { fx: 0, fz: 0, say: '모닥불 돌보기' }); } return this.rest(p, 0, 1); }
     const F = T.fields(); if (era < 3 ? u < .46 : u < .2) { if (F.length) { const f = F[(p.i * 7 + Math.floor(R() * 2)) % F.length], x = rr(f.x0 + .6, f.x1 - .6), z = rr(f.z0 + .6, f.z1 - .6); return go('f' + f.i, (f.x0 + f.x1) / 2, f.z0 - 1.5, x, z, pk(['hoe', 'hoe', 'plant', 'hoe', 'plant']), rr(14, 26), { n: 2 + Math.floor(R() * 3), near: f, say: '밭일' }); } }
     if (era < 3 && u < .66) return this.water(p);
     if (u < .72 && era < 3) { const q = T.spots.wash, x = q[0] + rr(-1.2, .8), z = q[1] + rr(-6, 6); return go('wash', q[0], q[1], x, z, 'wash', rr(16, 30), { a: PI / 2 + rr(-.3, .3), say: '빨래' }); }
     if (era >= 1 && era < 3 && T.has('market') && u < .84 || era >= 3 && u < .25) { const q = T.spots.market, x = q[0] + rr(-11, 11), z = q[1] + (era >= 3 ? rr(-1.6, 3.4) : rr(-1.4, 1.4)); return go('market', q[0], q[1], x, z, pk(['look', 'talk', 'idle', 'talk']), rr(6, 14), { a: R() < .5 ? 0 : PI, say: '장 보기' }); }
     if (era >= 3 && u < .4) return this.rest(p, 0); if (era >= 3 && u < .94) { const q = pk(T.spots.work || [[0, 0]]), s = this.spot(q[0], q[1], 0, 5); return go('w' + Math.round(q[0]) + ',' + Math.round(q[1]), q[0], q[1], s[0], s[1], pk(['talk', 'look', 'idle']), rr(5, 12), { say: '일터' }); }
     if (era >= 3) return this.byhome(p, pk(['broom', 'talk', 'look', 'stretch']), rr(8, 16), pk(['집 앞 쓸기', '이웃과 이야기']));
-    const v = R(); return v < .22 ? this.byhome(p, 'chop', rr(12, 24), '장작 패기', { chip: 1 }) : v < .4 ? this.byhome(p, 'cook', rr(14, 26), '밥 짓기') : v < .58 ? this.byhome(p, 'broom', rr(10, 18), '마당 쓸기') : v < .76 ? this.byhome(p, 'sew', rr(18, 34), '옷 짓기') : v < .88 ? go('store', T.spots.store[0], T.spots.store[1], ...this.heap(p), 'drop', 1.4, { fx: T.spots.pile[0], fz: T.spots.pile[1], load: 'sack', jige: era < 3 ? 4 : 0, say: '곡식 나르기' }) : this.byhome(p, 'plant', rr(12, 22), '텃밭 가꾸기');
+    return R() < .84 ? this.chore(p) : go('store', T.spots.store[0], T.spots.store[1], ...this.heap(p), 'drop', 1.4, { fx: T.spots.pile[0], fz: T.spots.pile[1], load: 'sack', jige: era < 3 ? 4 : 0, say: '곡식 나르기' });
   }
   byhome(p, pose, t, say, o) { const d = this.door(p), s = this.spot(d[0], d[1] + .6, .4, 2.4); return Object.assign({ hub: null, x: s[0], z: s[1], pose, t, say, fx: d[0], fz: d[1] - 1.5 }, o); }
   ring(x, z, r0, r1) { return this.spot(x, z, r0, r1); }
@@ -3520,28 +3729,34 @@ Z.Folk = class {
   }
 
   /* ───── 걷기 ───── */
+  /* 길 찾기는 한 번에 몰리지 않게 나눈다. 해 질 녘에는 모두 집으로 가므로 시간이 남는 만큼 더 찾는다 */
+  room() { return this.spent < 2 || this.spent < 14 && performance.now() - this.t0 < 2.5; }
   route(p, D) {
     let P = null; const at = this.door(p), atHome = hyp(p.x - at[0], p.z - at[1]) < 2.6; if (hyp(p.x - D.x, p.z - D.z) < 14 && this.nav.straight(p.x, p.z, D.x, D.z, 1)) P = [[D.x, D.z]];
-    else if (D.home) { const h = D.from; P = null; if (h && hyp(p.x - h.x, p.z - h.z) < 16) { const w = p.home && h.homeway(p.home); if (w) P = w.slice().reverse(); } if (!P) { if (this.spent < 2) { this.spent++; const w = this.nav.path(p.x, p.z, D.x, D.z); P = w && w.slice(); } else return false; } }
-    else if (D.hub) { const w = atHome && p.home ? D.hub.homeway(p.home) : D.hub.from(p.x, p.z); P = w && w.slice(); } else { if (this.spent < 2) { this.spent++; const w = this.nav.path(p.x, p.z, D.x, D.z); P = w && w.slice(); } else return false; }
+    else if (D.home) { const h = D.from; P = null; if (h && hyp(p.x - h.x, p.z - h.z) < 16) { const w = p.home && h.homeway(p.home); if (w) P = w.slice().reverse(); } if (!P) { if (this.room()) { this.spent++; const w = this.nav.path(p.x, p.z, D.x, D.z); P = w && w.slice(); } else return false; } }
+    else if (D.hub) { const w = atHome && p.home ? D.hub.homeway(p.home) : D.hub.from(p.x, p.z); P = w && w.slice(); } else { if (this.room()) { this.spent++; const w = this.nav.path(p.x, p.z, D.x, D.z); P = w && w.slice(); } else return false; }
     if (!P) { P = []; p.lost = (p.lost || 0) + 1; } /* 짐꾼은 줄을 넓게 서고, 끝에서는 한 점에 모이지 않고 제 자리로 곧장 간다 */ if (D.hub && P.length > 2) while (P.length > 2 && hyp(P[P.length - 2][0] - D.x, P[P.length - 2][1] - D.z) < 26 && this.nav.straight(P[P.length - 2][0], P[P.length - 2][1], D.x, D.z, 1)) P.pop(); const o = (hs(p.id, 31) - .5) * (D.lane || 1.7), Q = []; for (let i = 0; i < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = hyp(dx, dz) || 1, x = P[i][0] - dz / l * o, z = P[i][1] + dx / l * o; Q.push(this.free(x, z) ? [x, z] : P[i]); } Q.push([D.x, D.z]); p.path = Q; p.pi = 0; return true;
   }
   walk(p, dt) {
     const Q = p.path; if (!Q || p.pi >= Q.length) { p.v = 0; return true; } let left = p.sp * dt; p.v = p.sp; while (left > 0 && p.pi < Q.length) { const q = Q[p.pi], dx = q[0] - p.x, dz = q[1] - p.z, d = hyp(dx, dz); if (d < .02) { p.pi++; continue; } const s = Math.min(d, left); p.x += dx / d * s; p.z += dz / d * s; p.a = Math.atan2(dx, dz); left -= s; if (s >= d - .001) p.pi++; } if (p.pi >= Q.length) { p.v = 0; return true; } return false;
   }
   face(p, D) { if (D.a !== undefined) p.a = D.a; else if (D.fx !== undefined) p.a = Math.atan2(D.fx - p.x, D.fz - p.z); }
-  begin(p, D) { if (this.town.seatK > 1 && D.hub && D.hub.key === 'fire' && D.x !== undefined) { const k = Math.round(Math.atan2(D.x, D.z) / (PI / 4)), a = k * PI / 4; D.hub = this.hub('rim' + (k + 8) % 8, Math.sin(a) * 7.6, Math.cos(a) * 7.6); } p.do = D; p.job = D.job || ''; p.say2 = D.say; p.jige = D.jige || 0; p.dong = D.dong || 0; p.load = D.load || 'sack'; p.yo = 0; p.b = -1; p.sp = (D.run ? 2.6 : D.slow ? 1.05 : 1.45) * (p.age < 12 ? .92 : p.age > 65 ? .78 : 1) * (.9 + p.w * .22); p.gait = D.walk ? D.walk : D.run ? 'run' : 'walk'; p.pose = p.gait; p.st = 'go'; p.path = null; p.T = 0; }
-  act(p) { const D = p.do; p.st = 'do'; p.T = D.t; p.pose = D.pose; p.yo = D.yo || 0; p.v = 0; this.face(p, D); }
+  begin(p, D) { if (this.town.seatK > 1 && D.hub && D.hub.key === 'fire' && D.x !== undefined) { const k = Math.round(Math.atan2(D.x, D.z) / (PI / 4)), a = k * PI / 4; D.hub = this.hub('rim' + (k + 8) % 8, Math.sin(a) * 7.6, Math.cos(a) * 7.6); } p.do = D; p.job = D.job || ''; p.say2 = D.say; p.jige = D.jige || 0; p.dong = D.dong || 0; p.load = D.load || 'sack'; p.tool = D.tool || null; p.bk = D.bk || ''; p.yo = 0; p.b = -1; p.sp = (D.run ? 2.6 : D.slow ? 1.05 : 1.45) * (p.age < 12 ? .92 : p.age > 65 ? .78 : 1) * (D.sleep ? 1.3 : 1) * (.9 + p.w * .22); p.gait = D.walk ? D.walk : D.run ? 'run' : 'walk'; p.pose = p.gait; p.st = 'go'; p.path = null; p.T = 0; /* 이미 그 자리에 있으면 일어섰다 앉지 않는다 */ if (D.stay || D.x !== undefined && !D.sleep && !D.direct && hyp(p.x - D.x, p.z - D.z) < .2) this.act(p); }
+  act(p) { const D = p.do; p.st = 'do'; p.T = D.t; p.pose = D.pose; if (D.dtool !== undefined) p.tool = D.dtool; p.yo = D.yo || 0; p.v = 0; this.face(p, D); }
   /* 처음 화면: 이미 하루가 한창이다 */
-  settle(p) { if (this.night(p)) { p.st = 'in'; p.b = -9; const d = this.door(p); p.x = d[0]; p.z = d[1]; return; } const D = this.plan(p); this.begin(p, D); p.x = D.x; p.z = D.z; if (D.back && R() < .5) { const d = this.door(p), b = D.back, w = p.home && D.hub.homeway(p.home); if (w && w.length > 1) { this.begin(p, { home: 1, from: D.hub, x: d[0] + .5, z: d[1] + .4, pose: b.pose, t: b.t, walk: b.dong ? 'walk' : b.walk, dong: b.dong, say: '물 나르기' }); const u = R() * (w.length - 1), k = Math.floor(u), f = u - k; p.x = mix(w[k][0], w[k + 1][0], f); p.z = mix(w[k][1], w[k + 1][1], f); p.path = w.slice(0, k + 1).reverse().concat([[p.do.x, p.do.z]]); p.pi = 0; return; } } if (R() < (D.back ? .8 : .34) && D.hub) { const d = this.door(p); p.x = d[0]; p.z = d[1]; const w = p.home && D.hub.homeway(p.home); if (w && w.length > 1) { const u = R() * (w.length - 1), k = Math.floor(u), f = u - k; p.x = mix(w[k][0], w[k + 1][0], f); p.z = mix(w[k][1], w[k + 1][1], f); p.path = w.slice(k + 1).concat([[D.x, D.z]]); p.pi = 0; return; } } this.act(p); p.T *= R(); }
-  night(p) { const h = this.hour, late = 19.3 + p.w * 1.5 + (p.u < .1 ? 1.5 : 0), up = 5.9 + p.u * .9; return h > late || h < up; }
+  settle(p) { if (this.night(p)) { p.st = 'in'; p.b = -9; const d = this.door(p); p.x = d[0]; p.z = d[1]; return; } this.sett = 1; const D = this.plan(p); this.sett = 0; if (D.hunt) return this.wild.settle(p, D); this.begin(p, D); p.x = D.x; p.z = D.z; if (D.back && R() < .5) { const d = this.door(p), b = D.back, w = p.home && D.hub.homeway(p.home); if (w && w.length > 1) { this.begin(p, { home: 1, from: D.hub, x: d[0] + .5, z: d[1] + .4, pose: b.pose, t: b.t, walk: b.dong ? 'walk' : b.walk, dong: b.dong, load: b.load, tool: b.tool, say: b.say || '물 나르기' }); const u = R() * (w.length - 1), k = Math.floor(u), f = u - k; p.x = mix(w[k][0], w[k + 1][0], f); p.z = mix(w[k][1], w[k + 1][1], f); p.path = w.slice(0, k + 1).reverse().concat([[p.do.x, p.do.z]]); p.pi = 0; return; } } if (R() < (D.back ? .8 : .34) && D.hub) { const d = this.door(p); p.x = d[0]; p.z = d[1]; const w = p.home && D.hub.homeway(p.home); if (w && w.length > 1) { const u = R() * (w.length - 1), k = Math.floor(u), f = u - k; p.x = mix(w[k][0], w[k + 1][0], f); p.z = mix(w[k][1], w[k + 1][1], f); p.path = w.slice(k + 1).concat([[D.x, D.z]]); p.pi = 0; return; } } this.act(p); p.T *= R(); }
+  /* 집에 들어가 있어야 하는 시각. 걸어갈 시간만큼 먼저 나선다 */
+  bed(p) { return (this.town.era > 2 ? 18.8 : 18.5) + p.w * .8; }
+  night(p) { const h = this.hour; if (this.party && p.st !== 'in') return false; if (this.keeper(p)) return h > 6.2 && h < 9.4; const d = p.st === 'in' ? .7 : 0, e = d || p.b === -9 ? 0 : hyp(p.x - this.door(p)[0], p.z - this.door(p)[1]) * 1.25 / (1.75 * (p.age > 65 ? .78 : 1)) / 21; return h > this.bed(p) - d - e || h < 5.7 + p.u * .9; }
+  goHome(p, D) { const d = this.door(p), k = D && D.walk && p.st === 'go' && !D.hunt || D && D.hunt && D.hunt.s === 'give' && p.st === 'go'; this.begin(p, { home: 1, from: D && D.hub, x: d[0], z: d[1], pose: 'idle', t: .1, sleep: 1, walk: k ? D.walk : '', load: k ? D.load : '', tool: k ? D.tool : D && D.hunt ? (D.tool || '') : '', bk: D && D.bk, jige: D && D.jige || 0, say: '집에 가는 길' }); }
 
   /* ───── 매 순간(0.2초마다) ───── */
-  update(dt, W) { this.acc += dt; let n = 0; while (this.acc >= .2 && n++ < 5) { this.acc -= .2; W.t += .2; W.tick++; this.step(W); } if (n >= 5) this.acc = 0; }
+  update(dt, W) { this.acc += dt; let n = 0; while (this.acc >= .2 && n++ < 5) { this.acc -= .2; W.t += .2; W.tick++; this.step(W); if (this.wild) this.wild.step(); } if (n >= 5) this.acc = 0; if (this.wild) this.wild.update(dt); }
   step(W) {
-    const T = this.town, M = this.M; this.tick++; this.spent = 0; this.hour = Z.hourOf(W.t); if (this.nav.dirty) this.nav.refresh(); W.x.night = this.hour > 19.4 || this.hour < 5.6 ? 1 : 0; const P = W.P, E = T.LAY.edge;
+    const T = this.town, M = this.M; this.tick++; this.spent = 0; this.t0 = performance.now(); this.hour = Z.hourOf(W.t); if (this.nav.dirty) this.nav.refresh(); W.x.night = this.hour > 19.4 || this.hour < 5.6 ? 1 : 0; const P = W.P, E = T.LAY.edge;
     for (let i = P.length - 1; i >= 0; i--) {
       const p = P[i], dt = .2; if (p.leave && p.st !== 'out' && p.st !== 'lead') { if (p.b === -9) { const d = this.door(p); p.x = d[0]; p.z = d[1]; } p.st = 'out'; p.path = null; this.begin(p, { hub: this.hub('edge', E.x, E.z), x: E.x + rr(-1.5, 1.5), z: E.z, pose: 'idle', t: .1, jige: 1, say: '마을을 떠나는 길' }); p.st = 'out'; }
+      if ((p.st === 'go' || p.st === 'do') && !p.do.sleep && !p.do.keep && this.tick % 5 === i % 5 && this.night(p) && !(p.st === 'go' && p.do.home && p.do.x !== undefined && hyp(p.do.x - this.door(p)[0], p.do.z - this.door(p)[1]) < 4)) this.goHome(p, p.do);
       switch (p.st) {
         case 'lead': if (p.leave) p.leave = 1; break;
         case 'new': this.settle(p); break;
@@ -3549,22 +3764,23 @@ Z.Folk = class {
         case 'in': if (!this.night(p) && this.tick % 5 === i % 5 && R() < .16) { if (!p.home && T.S && T.S.subs) this.homes(); const d = this.door(p); p.x = d[0]; p.z = d[1]; p.wear = this.wearNow(p.i); this.begin(p, this.plan(p)); } break;
         case 'out': case 'go': if (!p.path && !this.route(p, p.do)) { p.pose = 'idle'; break; } p.pose = p.gait; if (this.walk(p, dt)) { if (p.st === 'out') { P.splice(i, 1); break; } if (p.do.sleep) { p.st = 'in'; p.b = -9; p.do = null; p.jige = p.dong = 0; break; } this.act(p); } break;
         case 'do': { const D = p.do; if (D.chip && W.tick % 7 === p.i % 7 && (p.pose === 'chop' || p.pose === 'hammer' && R() < .3)) Z.event(W, 'chip', p.x + Math.sin(p.a) * .8, p.z + Math.cos(p.a) * .8, { h: p.pose === 'chop' ? .7 : .8 }); if (D.seat === undefined && T.gone(p)) p.T = 0; if ((p.T -= dt) > 0) break; if (D.n > 0 && D.near) { D.n--; const f = D.near; let x, z, k = 0; do { x = clamp(p.x + rr(-3, 3), f.x0 + .5, f.x1 - .5); z = clamp(p.z + rr(-3, 3), f.z0 + .5, f.z1 - .5); } while (!this.free(x, z) && k++ < 6); D.x = x; D.z = z; p.st = 'go'; p.path = [[x, z]]; p.pi = 0; D.t = D.run ? rr(3, 8) : rr(12, 24); break; }
-          if (D.then) { this.begin(p, D.then); break; } if (D.back) { const d = this.door(p), b = D.back; this.begin(p, { home: 1, from: D.hub, x: d[0] + .5, z: d[1] + .4, pose: b.pose, t: b.t, walk: b.dong ? 'walk' : b.walk, dong: b.dong, say: '물 나르기' }); break; }
-          if (this.night(p)) { const d = this.door(p); this.begin(p, { home: 1, from: D.hub, x: d[0], z: d[1], pose: 'idle', t: .1, sleep: 1, say: '집에 가는 길' }); break; }
+          if (D.hunt) { const E = this.wild.next(p, D); if (E) { this.begin(p, E); break; } }
+          if (D.then) { this.begin(p, D.then); break; } if (D.back) { const d = this.door(p), b = D.back; this.begin(p, { home: 1, from: D.hub, x: d[0] + .5, z: d[1] + .4, pose: b.pose, t: b.t, walk: b.dong ? 'walk' : b.walk, dong: b.dong, load: b.load, tool: b.tool, say: b.say || '물 나르기' }); break; }
+          if (this.night(p)) { this.goHome(p, D); break; }
           if (this.clap && W.t < this.clap.t && hyp(p.x - this.clap.x, p.z - this.clap.z) < 16) { D.t = 2; p.T = 2.5; p.pose = R() < .6 ? 'clap' : 'cheer'; p.a = Math.atan2(this.clap.x - p.x, this.clap.z - p.z); D.n = 0; break; }
           const from = D.hub; if (R() < (this.party ? .85 : .3)) p.wear = this.wearNow(p.i); this.begin(p, this.plan(p)); if (p.do.hub === null) { p.do.home = 1; p.do.from = from; } break; }
       }
       /* 시대가 바뀌면 안 보이는 곳이나 멀리서 볼 때 옷을 갈아입는다 */ if (this.tick % 20 === i % 20 && p.wear !== undefined) { const e = T.view.eye; if (e && (e.d > 70 || Math.hypot(p.x - e.x, p.z - e.z) > e.d * 1.3) && R() < .5) { const w = this.wearNow(p.i); if (w !== p.wear) p.wear = w; } }
-      if (this.night(p) && p.st === 'do' && !this.party) p.T = Math.min(p.T, 1.5); p.torch = W.x.night && p.b === -1 && p.i % 4 === 0 && T.era < 3 ? 1 : 0;
+      p.torch = W.x.night && p.b === -1 && p.i % 4 === 0 && T.era < 3 ? 1 : 0;
     }
     /* 600명이 넘으면 새로 온 구독자는 손님처럼 걸어 들어와 집으로 들어간다 */
     if (this.guests > 0 && this.tick % 4 === 0) { const c = P.filter(p => p.st === 'in' || p.st === 'do' && p.do.pose !== 'sit'); if (c.length) { this.guests--; const p = pk(c); this.arrive(p, T.era < 3 ? 4 : 0); } }
   }
   /* 처음에 쓸 길을 미리 재 둔다 */
   warm() { this.hour = Z.hourOf(this.W.t); }
+  ready() { if (this.nav.dirty) this.nav.refresh(); if (this.wild) this.wild.sync(); }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* town.js: 마을의 모습. state.json이 말한 만큼만 집과 시설을 세운다. 여기서는 수를 정하지 않는다. */
@@ -3634,10 +3850,10 @@ Z.Town = class {
   puff(x, z, w, k) { for (let i = 0; i < 6; i++) Z.event(this.W, 'dust', x + rr(-w / 2, w / 2), z + rr(-1.8, 1.8), { s: k || 1 }); }
   /* 마당: 장작, 토기, 화덕, 연기 */
   yard(s, id) {
-    for (const q of s.yard) { if (q.k && q.m) this.kit.del(q); else { this.gone1(this.fires, q); this.gone1(this.chims, q); this.gone1(this.lamps, q); } } s.yard = []; if (!id) return; const K = this.kit, h = k => hs(s.i * 3 + k, k + 13), at = (u, v) => [s.x + Math.cos(s.a) * u + Math.sin(s.a) * v, s.z - Math.sin(s.a) * u + Math.cos(s.a) * v], put = (key, u, v, a, o) => { const [x, z] = at(u, v); if (Math.abs(x) < 3.4 || Math.abs(z) < 3.2) return; const q = K.add(key, x, z, a, o); q.late = 1; s.yard.push(q); return q; };
-    if (id === 'hut') { const q = h(1) < .5 ? 1 : -1; if (h(2) < .5) put('wood0', q * 2.9, .2, HP(h(3)), { s: .8 + h(4) * .3 }); if (h(5) < .62) put('pots0', -q * 2.5, 1.2 + h(6) * .5, h(6) * 6, { s: .75 + h(7) * .25 }); if (h(8) < .3) { const [x, z] = at(q * 2.1, 2.7); if (Math.abs(x) > 3.6 && Math.abs(z) > 3.6) { put('hearth', q * 2.1, 2.7, h(9) * 6); const f = this.fire(x, z, .34, this.view.ground.y(x, z) + .04); s.yard.push(f); } } else if (h(8) < .5) put('mat0', q * 2.4, 2.7, h(9) * 3, { s: .8 }); else if (h(8) < .66) put('block0', q * 2.4, 2.4, h(9) * 6, { s: .9 }); const [x, z] = at(0, 0); s.yard.push(this.chim(x, 3.05, z, h(10) < .6 ? .55 : .2)); }
-    else if (id === 'choga') { const [x, z] = at(-3.6, -1.2); s.yard.push(this.chim(x, 2.6, z, .5)); if (h(2) < .5) put('wood0', 4.3, .8, 1.57, { s: .8 }); if (this.has('choga') || h(4) < .4) put('jang', -2.9 + h(5) * .6, 3.05, 0, { s: .72 }); s.yard.push(this.lamp(s.dx, s.dz, 7, [1.5, .85, .35])); }
-    else if (id === 'giwa') { const [x, z] = at(4.3, -2.3); s.yard.push(this.chim(x, 3.6, z, .4)); if (h(4) < .55) put('jang', 3.3, 3.2, 0, { s: .7 }); s.yard.push(this.lamp(s.dx, s.dz, 8, [1.9, 1.05, .42])); }
+    for (const q of s.yard) { if (q.k && q.m) this.kit.del(q); else { this.gone1(this.fires, q); this.gone1(this.chims, q); this.gone1(this.lamps, q); } } s.yard = []; s.cook = s.hide = s.line = null; if (!id) return; const K = this.kit, h = k => hs(s.i * 3 + k, k + 13), at = (u, v) => [s.x + Math.cos(s.a) * u + Math.sin(s.a) * v, s.z - Math.sin(s.a) * u + Math.cos(s.a) * v], put = (key, u, v, a, o) => { const [x, z] = at(u, v); if (Math.abs(x) < 3.4 || Math.abs(z) < 3.2) return; const q = K.add(key, x, z, a, o); q.late = 1; s.yard.push(q); return q; };
+    if (id === 'hut') { const q = h(1) < .5 ? 1 : -1; if (h(2) < .5) put('wood0', q * 2.9, .2, HP(h(3)), { s: .8 + h(4) * .3 }); if (h(5) < .62) put('pots0', -q * 2.5, 1.2 + h(6) * .5, h(6) * 6, { s: .75 + h(7) * .25 }); if (h(8) < .46) { const [x, z] = at(q * 2.1, 2.7); if (Math.abs(x) > 3.6 && Math.abs(z) > 3.6) { put('hearth', q * 2.1, 2.7, h(9) * 6); s.cook = [x, z]; const f = this.fire(x, z, .34, this.view.ground.y(x, z) + .04); s.yard.push(f); } } else if (h(8) < .62) put('mat0', q * 2.4, 2.7, h(9) * 3, { s: .8 }); else if (h(8) < .74) put('block0', q * 2.4, 2.4, h(9) * 6, { s: .9 }); if (h(11) < .3) { const a = s.a + q * .5, k = put('hide0', -q * 2.5, 2.5, a, { s: .9 }); if (k) s.hide = [k.x, k.z, a]; } const [x, z] = at(0, 0); s.yard.push(this.chim(x, 3.05, z, h(10) < .6 ? .55 : .2)); }
+    else if (id === 'choga') { const [x, z] = at(-3.6, -1.2); s.yard.push(this.chim(x, 2.6, z, .5)); if (h(2) < .5) put('wood0', 4.3, .8, 1.57, { s: .8 }); if (this.has('choga') || h(4) < .4) put('jang', -2.9 + h(5) * .6, 3.05, 0, { s: .72 }); if (h(8) < .34) { const k = put('hearth', 1.9, 3.5, h(9) * 6); if (k) { s.cook = [k.x, k.z]; s.yard.push(this.fire(k.x, k.z, .34, this.view.ground.y(k.x, k.z) + .04)); } } else if (h(8) < .66) { const k = put('line0', 2.2, 3.7, s.a); if (k) s.line = [k.x, k.z, s.a]; } s.yard.push(this.lamp(s.dx, s.dz, 7, [1.5, .85, .35])); }
+    else if (id === 'giwa') { const [x, z] = at(4.3, -2.3); s.yard.push(this.chim(x, 3.6, z, .4)); if (h(4) < .55) put('jang', 3.3, 3.2, 0, { s: .7 }); if (h(8) < .4) { const k = put('line1', -2.7, 3.9, s.a); if (k) s.line = [k.x, k.z, s.a]; } s.yard.push(this.lamp(s.dx, s.dz, 8, [1.9, 1.05, .42])); }
     else if (id === 'brick') { if (h(3) < .4) { const [x, z] = at(3.4, -1.6); s.yard.push(this.chim(x, 8.2, z, .3)); } s.yard.push(this.lamp(s.dx, s.dz, 9, [1.7, 1.2, .65])); }
     else if (id === 'apt') { s.yard.push(this.lamp(s.x - 6, s.dz + 1, 12, [2.2, 1.9, 1.4]), this.lamp(s.x + 6, s.dz + 1, 12, [2.2, 1.9, 1.4])); }
     for (const q of s.yard) q.off = s.p < .9 ? 1 : 0;
@@ -3721,12 +3937,11 @@ Z.Town = class {
   /* 도시가 되면 숲 너머에도 높은 건물이 하나씩 선다. 그 전에는 산과 숲뿐이다 */
   horizon(now) { const n = this.has('finish') ? 30 : this.has('tower') ? 26 : this.has('subway') ? 21 : this.has('office') ? 16 : this.has('mall') ? 10 : this.has('apt') ? 5 : 0, L = this.hz || (this.hz = []); while (L.length > n) this.kit.del(L.pop()); if (L.length < n && (now || (this.hw = (this.hw || 0) + 1) % 3 === 0)) do { const i = L.length, a = hs(i, 61), e = i % 3, u = (a - .5) * 250, d = 136 + hs(i, 62) * 26, x = e === 0 ? u : e === 1 ? -d : d + 8, z = e === 0 ? -d : u * .8 - 30, q = this.kit.add(i % 5 === 4 ? 'office' + (1 + i % 2) : 'apt' + i % 3, x, z, e === 0 ? 0 : e === 1 ? 1.57 : -1.57, { s: [1, .72 + hs(i, 63) * .5, 1], dirt: .02, prog: now ? 1 : 0, y: 0 }); q.fix = 1; L.push(q); } while (now && L.length < n); for (const q of L) if (q.p[0] < 1) this.kit.prog(q, Math.min(1, q.p[0] + .04)); }
   /* 저녁이면 집집마다 불이 켜진다. 사람이 떠난 집은 어둡다 */
-  lights(view, dt) { if ((this.li = (this.li || 0) - dt) > 0) return; this.li = .4; const h = view.hour === undefined ? Z.hourOf(this.W.t) : view.hour, n = view.night || 0; for (const s of this.slots) { if (!s.q) continue; const on = 18.3 + hs(s.i, 41) * 1.2, off = 22.4 + hs(s.i, 43) * 4.6, hh = h < 12 ? h + 24 : h, l = s.p > .9 && n > .1 && hh > on && hh < off && s.id !== 'brick' || (s.id === 'apt' || s.id === 'brick' && hh < off + 1) && n > .1 && s.p > .3 ? (s.id !== 'apt' && s.id !== 'brick' ? 1 : hh < 23.5 ? .62 : hh < 25.5 ? .4 : .16) : 0; s.lit += (l - s.lit) * .4; this.kit.lit(s.q, Math.round(s.lit * 20) / 20); for (const q of s.yard) if (q.c && q.r) q.off = s.lit < .3 || s.p < .9 ? 1 : 0; } for (const k in this.works) { const w = this.works[k]; if (w.q) { const l = n > .15 && w.p > .9 ? 1 : 0; this.kit.lit(w.q, l); for (const q of w.sub) this.kit.lit(q, l); } } for (const q of this.hz || []) this.kit.lit(q, n > .15 ? .6 : 0); if (this.X) this.X.lit(n); }
+  lights(view, dt) { if ((this.li = (this.li || 0) - dt) > 0) return; this.li = .4; const h = view.hour === undefined ? Z.hourOf(this.W.t) : view.hour, n = view.night || 0; for (const s of this.slots) { if (!s.q) continue; const on = 18.3 + hs(s.i, 41) * 1.2, off = 22.4 + hs(s.i, 43) * 4.6, hh = h < 12 ? h + 24 : h, l = s.p > .9 && n > .1 && hh > on && hh < off && s.id !== 'brick' || (s.id === 'apt' || s.id === 'brick' && hh < off + 1) && n > .1 && s.p > .3 ? (s.id !== 'apt' && s.id !== 'brick' ? 1 : hh < 23.5 ? .62 : hh < 25.5 ? .4 : .16) : 0; s.lit += (l - s.lit) * .4; this.kit.lit(s.q, Math.round(s.lit * 20) / 20); for (const q of s.yard) if (q.k && q.m) { const f = s.p < .9 ? 1 : 0; if ((q.off || 0) !== f) { q.off = f; if (q.k.d) q.k.dirty = 1; } } else if (q.c && q.r) q.off = s.lit < .3 || s.p < .9 ? 1 : 0; } for (const k in this.works) { const w = this.works[k]; if (w.q) { const l = n > .15 && w.p > .9 ? 1 : 0; this.kit.lit(w.q, l); for (const q of w.sub) this.kit.lit(q, l); } } for (const q of this.hz || []) this.kit.lit(q, n > .15 ? .6 : 0); if (this.X) this.X.lit(n); }
   drop() { this.kit.drop(); }
 };
 const HP = k => (k - .5) * 1.2 + 1.57;
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* carts.js: 오가는 것. 조회수가 늘면 자원이 마을로 들어온다. 움막은 지게, 초가는 소달구지, 기와는 말수레와 기차, 읍내부터는 트럭. */
@@ -3803,12 +4018,10 @@ Z.Carts = class {
   drop() {}
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* samples.js: 예시 상태 묶음. index.html을 파일로 바로 열어도 보이게 실시간/예시_상태의 json을 그대로 담았다. */
 (window.Z = window.Z || {}).SAMPLES = {"1_움막_지금_375명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 조회수 150회가 모자라 아직 우물이 없습니다","version":1,"day":0.02,"subs":375,"views":0,"stock":0,"era":0,"eraId":"hut","eraName":"움막 마을","home":"움막","step":0,"steps":28,"done":[],"next":{"id":"well","name":"우물","verb":"파고","needSubs":0,"pct":0.4,"home":false,"lack":"views","n":150},"extras":[[],[],[],[],[]],"extraNow":null,"homes":[{"id":"hut","name":"움막","cap":5,"people":375,"count":75,"full":75,"part":0}],"waiting":0,"split":{"live":0.75,"gather":0.208,"build":0.042,"rest":0},"finished":false},"2_움막_시설완성_450명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 구독자 50명이 모자라 아직 움막에 삽니다","version":1,"day":20,"subs":450,"views":4000,"stock":1517,"era":0,"eraId":"hut","eraName":"움막 마을","home":"움막","step":5,"steps":28,"done":["well","store","field","fence","watch"],"next":{"id":"choga","name":"초가집","verb":"짓고","needSubs":500,"pct":0,"home":true,"lack":"people","n":50,"from":"움막","old":450},"extras":[["화덕","장작더미","토기 가마","고기 건조대","솟대","닭장","저장 구덩이","통나무배","빨래터","그물 건조대","돌무지","개집"],[],[],[],[]],"extraNow":null,"homes":[{"id":"hut","name":"움막","cap":5,"people":450,"count":90,"full":90,"part":0}],"waiting":0,"split":{"live":0.65,"gather":0,"build":0,"rest":0.35},"finished":false},"3_초가로_바뀌는중_600명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 조회수 9,000회를 받고도 아직 298명이 움막에 삽니다","version":1,"day":7.5,"subs":600,"views":9000,"stock":6598,"era":1,"eraId":"choga","eraName":"초가 마을","home":"초가집","step":5,"steps":28,"done":["well","store","field","fence","watch"],"next":{"id":"choga","name":"초가집","verb":"짓고","needSubs":500,"pct":50.4,"home":true,"lack":"work","n":0,"from":"움막","old":298},"extras":[[],[],[],[],[]],"extraNow":null,"homes":[{"id":"hut","name":"움막","cap":5,"people":298,"count":60,"full":59,"part":0.57},{"id":"choga","name":"초가집","cap":16,"people":302,"count":19,"full":18,"part":0.88}],"waiting":0,"split":{"live":0.65,"gather":0,"build":0.35,"rest":0},"finished":false},"4_초가마을_1700명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 구독자 300명이 모자라 아직 초가집에 삽니다","version":1,"day":30,"subs":1700,"views":60000,"stock":43257,"era":1,"eraId":"choga","eraName":"초가 마을","home":"초가집","step":11,"steps":28,"done":["well","store","field","fence","watch","choga","mill","smith","seodang","bridge","market"],"next":{"id":"giwa","name":"기와집","verb":"짓고","needSubs":2000,"pct":0,"home":true,"lack":"people","n":300,"from":"초가집","old":1700},"extras":[[],["장독대","맷돌","돌담","외양간","우마차","평상","그네","장승","텃밭"],[],[],[]],"extraNow":{"name":"정자","pct":50},"homes":[{"id":"choga","name":"초가집","cap":16,"people":1700,"count":107,"full":106,"part":0.25}],"waiting":0,"split":{"live":0.65,"gather":0,"build":0.1,"rest":0.25},"finished":false},"5_기와마을_8000명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 구독자 2,000명이 모자라 아직 기와집에 삽니다","version":1,"day":60,"subs":8000,"views":400000,"stock":276768,"era":2,"eraId":"giwa","eraName":"기와 마을","home":"기와집","step":16,"steps":28,"done":["well","store","field","fence","watch","choga","mill","smith","seodang","bridge","market","giwa","gwana","stone","yakbang","station"],"next":{"id":"brick","name":"벽돌집","verb":"짓고","needSubs":10000,"pct":0,"home":true,"lack":"people","n":2000,"from":"기와집","old":8000},"extras":[[],[],["등롱","주막","연못","누각","포목점","마구간","비석거리","종각","향나무 길","대문","난전","돌난간"],[],[]],"extraNow":null,"homes":[{"id":"giwa","name":"기와집","cap":80,"people":8000,"count":100,"full":100,"part":0}],"waiting":0,"split":{"live":0.65,"gather":0,"build":0,"rest":0.35},"finished":false},"6_읍내_45000명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 구독자 5,000명이 모자라 아직 벽돌집에 삽니다","version":1,"day":110,"subs":45000,"views":3000000,"stock":2061515,"era":3,"eraId":"town","eraName":"읍내","home":"벽돌집","step":22,"steps":28,"done":["well","store","field","fence","watch","choga","mill","smith","seodang","bridge","market","giwa","gwana","stone","yakbang","station","brick","school","power","eup","hospital","factory"],"next":{"id":"apt","name":"아파트","verb":"짓고","needSubs":50000,"pct":0,"home":true,"lack":"people","n":5000,"from":"벽돌집","old":45000},"extras":[[],[],[],["가로수","우체통","공중전화","이발소","버스 정류장","다방","쌀집","사진관","놀이터","시계탑","분수","신문 가판대"],[]],"extraNow":null,"homes":[{"id":"town","name":"벽돌집","cap":400,"people":45000,"count":113,"full":112,"part":0.5}],"waiting":0,"split":{"live":0.65,"gather":0,"build":0,"rest":0.35},"finished":false},"7_도시_75000명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 구독자 5,000명이 모자라 아직 지하철역이 없습니다","version":1,"day":140,"subs":75000,"views":6000000,"stock":4160687,"era":4,"eraId":"city","eraName":"도시","home":"아파트","step":25,"steps":28,"done":["well","store","field","fence","watch","choga","mill","smith","seodang","bridge","market","giwa","gwana","stone","yakbang","station","brick","school","power","eup","hospital","factory","apt","mall","office"],"next":{"id":"subway","name":"지하철역","verb":"뚫고","needSubs":80000,"pct":0,"home":false,"lack":"people","n":5000},"extras":[[],[],[],[],["신호등","가로등","공원","육교","전광판","카페","편의점","자전거길","옥상 정원","분수 광장","지하도","다리 조명"]],"extraNow":null,"homes":[{"id":"city","name":"아파트","cap":3000,"people":75000,"count":25,"full":25,"part":0}],"waiting":0,"split":{"live":0.65,"gather":0,"build":0,"rest":0.35},"finished":false},"8_도시완성_100000명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 구독자 100,000명이 모여 도시가 됐습니다","version":1,"day":150,"subs":100000,"views":9000000,"stock":6344033,"era":4,"eraId":"city","eraName":"도시","home":"아파트","step":28,"steps":28,"done":["well","store","field","fence","watch","choga","mill","smith","seodang","bridge","market","giwa","gwana","stone","yakbang","station","brick","school","power","eup","hospital","factory","apt","mall","office","subway","tower","finish"],"next":null,"extras":[[],[],[],[],["신호등","가로등","공원","육교","전광판","카페","편의점","자전거길","옥상 정원","분수 광장","지하도","다리 조명"]],"extraNow":null,"homes":[{"id":"city","name":"아파트","cap":3000,"people":100000,"count":34,"full":33,"part":0.33}],"waiting":0,"split":{"live":0.65,"gather":0,"build":0,"rest":0.35},"finished":true},"9_자원없음_1500명":{"mode":"sample","ready":true,"videoId":null,"readAt":null,"stale":false,"error":null,"title":"이 마을은 조회수 2,841회가 모자라 아직 1,420명이 움막에 삽니다","version":1,"day":25,"subs":1500,"views":1200,"stock":0,"era":1,"eraId":"choga","eraName":"초가 마을","home":"초가집","step":5,"steps":28,"done":["well","store","field","fence","watch"],"next":{"id":"choga","name":"초가집","verb":"짓고","needSubs":500,"pct":5.3,"home":true,"lack":"views","n":2841,"from":"움막","old":1420},"extras":[[],[],[],[],[]],"extraNow":null,"homes":[{"id":"hut","name":"움막","cap":5,"people":1420,"count":285,"full":284,"part":0.03},{"id":"choga","name":"초가집","cap":16,"people":80,"count":5,"full":4,"part":0.99}],"waiting":0,"split":{"live":0.75,"gather":0.179,"build":0.071,"rest":0},"finished":false}};
-
 </script>
 <script>
 /* state.js: 마을 상태를 받아 오는 곳. 숫자를 고치거나 계산하지 않고, 받은 그대로 넘긴다. */
@@ -3835,7 +4048,6 @@ Z.Feed = class {
   async names() { if (this.mode === 'sample') return; try { const t = await this.read(this.nurl); if (/^\s*[{<]/.test(t)) return; const L = t.replace(/^\uFEFF/, '').split(/\r?\n/).map(s => s.trim()).filter(s => s && s[0] !== '#').map(s => s.slice(0, 24)); this.on.names(L); try { localStorage.setItem(KEY + ':names', JSON.stringify(L)); } catch (_) { /* 저장이 막혀 있어도 괜찮다 */ } } catch (_) { /* 끊겼으면 지난번에 읽은 이름으로, 그것도 없으면 주민 번호로 */ if (!this.nOk) try { const L = JSON.parse(localStorage.getItem(KEY + ':names')); if (Array.isArray(L)) this.on.names(L); } catch (_) { /* 저장된 것이 없다 */ } } this.nOk = 1; }
 };
 })(window.Z = window.Z || {});
-
 </script>
 <script>
 /* show.js: 화면. 켜기, 숫자판, 세 가지 보기, 이름표, 주민 카드. */
@@ -3853,7 +4065,7 @@ class Show {
     const bar = $('bar'), say = (p, s) => { bar.style.width = Math.round(p * 100) + '%'; if (s) put($('waitSay'), s); };
     try {
       this.feed = new Z.Feed({ state: S => this.state(S), names: L => { if (this.folk) this.folk.setNames(L); this.nm = L; }, link: () => this.link() }); const S = await this.feed.first(); const W = this.W = Z.makeWorld(20260727); W.era = S.era; const hq = new URLSearchParams(location.search).get('hour'); if (hq !== null && Number.isFinite(+hq)) W.t = Z.tOf(+hq);
-      this.view = new Z.View(this.canvas, this.q); this.view.maxD = this.cap(); this.cam = new Z.Cam(this.view, this.canvas, this.acts()); await this.view.load(W, say); const T = this.town = this.view.town; this.folk = new Z.Folk(W, T); if (Z.Carts) { this.carts = this.view.carts = new Z.Carts(this.view.gfx, W, this.view); this.view.parts.push(this.carts); } this.folk.warm(); say(.76, '주민들이 하루를 시작하고 있어요'); T.set(S, 1); if (this.nm) this.folk.setNames(this.nm); this.view.night = 0;
+      this.view = new Z.View(this.canvas, this.q); this.view.maxD = this.cap(); this.view.eyes = new Z.Walk(this.view); this.cam = new Z.Cam(this.view, this.canvas, this.acts()); await this.view.load(W, say); const T = this.town = this.view.town; this.folk = new Z.Folk(W, T); if (Z.Carts) { this.carts = this.view.carts = new Z.Carts(this.view.gfx, W, this.view); this.view.parts.push(this.carts); } this.folk.warm(); say(.76, '주민들이 하루를 시작하고 있어요'); T.set(S, 1); if (this.nm) this.folk.setNames(this.nm); this.view.night = 0;
       this.shot('all', 1); this.view.snap = 1; await this.view.settle(k => say(.8 + k * .18, '해를 띄우고 있어요')); for (let i = 0; i < 2; i++) { this.view.frame(.03); await new Promise(r => setTimeout(r)); } this.panel(); this.link(); $('wait').hidden = true; document.body.classList.add('on'); this.ready = 1; this.ui(); this.feed.start(); this.last = performance.now(); requestAnimationFrame(t => this.frame(t)); this.preload();
     } catch (e) { console.error(e); this.fail(e); }
   }
@@ -3884,18 +4096,25 @@ class Show {
   /* ───── 숫자판 ───── */
   panel() {
     const S = this.real || this.town.S; if (!S) return; put($('vSubs'), num(S.subs) + '명'); put($('vViews'), num(S.views) + '회'); put($('vStock'), num(S.stock)); put($('vEra'), S.eraName); const n = S.next; let a = '', b = ''; if (S.finished) { a = '도시 완성'; b = '구독자 10만 명이 함께 지은 도시'; } else if (n) { const o = josa(n.name, '을', '를'); a = n.pct > 0 && n.lack !== 'people' ? `${n.name} ${n.verb} 있어요` : `다음은 ${n.name}`; b = n.lack === 'people' ? `구독자 ${num(n.n)}명이 더 모이면 시작해요` : n.lack === 'views' ? `조회수 ${num(n.n)}회가 모자라요` : '일손과 자원이 모두 있어요'; if (n.old > 0 && n.from && n.lack !== 'people') b += ` · ${n.from}에 아직 ${num(n.old)}명`; }
-    put($('nName'), a); put($('nLack'), b); const p = S.finished ? 100 : n ? n.pct : 0; $('nBar').style.width = p + '%'; put($('nPct'), S.finished ? '' : p.toFixed(p < 10 && p > 0 ? 1 : 0) + '%'); $('nextBox').classList.toggle('done', !!S.finished); const k = S.subs > Z.MAXP ? S.subs / Z.MAXP : 1; put($('ratio'), k > 1 ? `한 사람 = 주민 ${k < 10 ? +(Math.ceil(k * 10 - 1e-6) / 10).toFixed(1) : num(k)}명` : ''); $('ratio').hidden = k <= 1; const H = S.homes.filter(h => h.count > 0).map(h => `${h.name} ${num(h.count)}채`).join(', '); put($('vHome'), H + (S.waiting > 0 ? ` · 집 짓는 중 ${num(S.waiting)}명` : '')); put($('clock'), this.clock());
+    put($('nName'), a); put($('nLack'), b); const p = S.finished ? 100 : n ? n.pct : 0; $('nBar').style.width = p + '%'; put($('nPct'), S.finished ? '' : p.toFixed(p < 10 && p > 0 ? 1 : 0) + '%'); $('nextBox').classList.toggle('done', !!S.finished); const k = S.subs > Z.MAXP ? S.subs / Z.MAXP : 1; put($('ratio'), k > 1 ? `한 사람 = 주민 ${k < 10 ? +(Math.ceil(k * 10 - 1e-6) / 10).toFixed(1) : num(k)}명` : ''); $('ratio').hidden = k <= 1; const H = S.homes.filter(h => h.count > 0).map(h => `${h.name} ${num(h.count)}채`).join(', '); { const f = this.life(S); put($('vWear'), f[0]); put($('vFood'), f[1]); } put($('vHome'), H + (S.waiting > 0 ? ` · 집 짓는 중 ${num(S.waiting)}명` : '')); put($('clock'), this.clock());
   }
   clock() { const h = Z.hourOf(this.W.t); return h < 5 ? '한밤' : h < 7 ? '새벽' : h < 11.5 ? '아침' : h < 13.5 ? '한낮' : h < 17.5 ? '오후' : h < 20 ? '저녁' : '밤'; }
 
   /* ───── 세 가지 보기 ───── */
   acts() { const self = this; return { pick: e => self.choose(e), house: (b, x, y) => self.choose(null), ground: () => self.choose(null), user: () => { self.byHand = 1; }, unfollow: () => { if (self.mode === 'follow') self.setMode(''); }, calm: () => self.tour() }; }
   span() { const S = this.town; let m = 34; for (const s of S.slots) if (s.want) m = Math.max(m, Math.hypot(s.lx, s.lz)); return m; }
-  setMode(m) { this.mode = m; for (const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed', b.dataset.v === m ? 'true' : 'false'); }
+  setMode(m) { this.mode = m; document.body.classList.toggle('walk', m === 'walk'); for (const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed', b.dataset.v === m ? 'true' : 'false'); }
   shot(m, now) {
-    const c = this.cam, v = this.view, as = (v.sw || 1920) / (v.sh || 1080), wide = clamp(1.5 / as, 1, 2.1); this.setMode(m); c.tw = null; let to = null; if (m === 'all') { const r = this.span(), city = this.town.era > 3; c.follow && (c.fol = 0); to = { x: 1, z: r * .1 + (city ? -6 : 4), y: 0, d: clamp(r * (city ? 2.7 : 2.35) * wide, 70, 325), yaw: city ? .09 : .52, tilt: city ? .62 : .6 }; } else if (m === 'near') { c.fol = 0; to = { x: 1.5, z: 1.5, y: 0, d: (this.town.era > 2 ? 34 : 25) * Math.min(1.35, wide), yaw: this.town.era > 2 ? .05 : .62, tilt: this.town.era > 2 ? .3 : .46 }; } else if (m === 'follow') { const e = this.someone(); if (e) { c.follow(e, { d: 13, tilt: .42, auto: 1 }); this.sel = e.id; this.card(1); } this.ft = 26; c.idle = 0; return; }
+    const c = this.cam, v = this.view, as = (v.sw || 1920) / (v.sh || 1080), wide = clamp(1.5 / as, 1, 2.1); if (m === 'walk') return this.stroll(); v.eyes.leave(); this.setMode(m); c.tw = null; let to = null; if (m === 'all') { const r = this.span(), city = this.town.era > 3; c.follow && (c.fol = 0); to = { x: 1, z: r * .1 + (city ? -6 : 4), y: 0, d: clamp(r * (city ? 2.7 : 2.35) * wide, 70, 325), yaw: city ? .09 : .52, tilt: city ? .62 : .6 }; } else if (m === 'near') { c.fol = 0; to = { x: 1.5, z: 1.5, y: 0, d: (this.town.era > 2 ? 34 : 25) * Math.min(1.35, wide), yaw: this.town.era > 2 ? .05 : .62, tilt: this.town.era > 2 ? .3 : .46 }; } else if (m === 'follow') { const e = this.someone(); if (e) { c.follow(e, { d: 13, tilt: .42, auto: 1 }); this.sel = e.id; this.card(1); } this.ft = 26; c.idle = 0; return; }
     if (now) { Object.assign(v.eye, to); Object.assign(v.now, to); } else c.fly(to, 2.6); c.idle = 0;
   }
+  /* 직접 걷기: 주민의 눈높이에서 본다 */
+  stroll() { const c = this.cam, v = this.view; if (v.eyes.active) return this.shot('near'); c.tw = null; c.fol = 0; this.sel = 0; $('card').hidden = true; v.eyes.enter(); this.setMode('walk'); this.solidT = 0; const t = $('tip'); put(t, this.finger() ? '왼쪽 동그라미로 걷고, 화면을 밀어 둘러봐요' : '마우스로 끌어 둘러보고, W A S D나 화살표로 걸어요'); t.classList.add('on'); if (window.innerWidth <= 760 && !$('panel').classList.contains('fold')) $('fold').click(); clearTimeout(this.tt); this.tt = setTimeout(() => t.classList.remove('on'), 6000); this.canvas.focus({ preventScroll: true }); }
+  finger() { return window.matchMedia && matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0 && window.innerWidth < 900; }
+  /* 휴대폰에서 걷는 동그라미 */
+  stick() { const s = $('stick'), k = $('knob'), E = this.view.eyes; let id = null; const to = e => { const r = s.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / (R * .72), y = (e.clientY - r.top - R) / (R * .72); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } E.mx = Math.abs(x) < .12 ? 0 : x; E.mz = Math.abs(y) < .12 ? 0 : y; k.style.transform = `translate(${x * R * .55}px,${y * R * .55}px)`; }, end = e => { if (e.pointerId !== id) return; id = null; E.mx = E.mz = 0; k.style.transform = ''; }; s.addEventListener('pointerdown', e => { e.preventDefault(); id = e.pointerId; try { s.setPointerCapture(id); } catch (_) {} to(e); }); s.addEventListener('pointermove', e => { if (e.pointerId === id) to(e); }); s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end); s.addEventListener('lostpointercapture', end); }
+  /* 옷, 밥, 집: 지금 시대와 다 지은 시설에서 그대로 읽는다 */
+  life(S) { const D = new Set(S.done || []), e = S.era || 0, H = S.homes || [], I = { hut: 0, choga: 1, giwa: 2, town: 3, brick: 3, city: 4, apt: 4 }; let t = 0, a = 0; for (const h of H) { t += h.people; a += h.people * (I[h.id] || 0); } const w = t ? Math.floor(a / t + .001) : e; return [['가죽옷과 삼베옷', '무명 저고리', '물들인 한복', '셔츠와 교복', '요즘 옷'][w], e === 0 ? (D.has('field') ? '사냥한 고기와 잡곡밥' : '사냥한 고기와 산나물') : e === 1 ? (D.has('mill') ? '방아 찧은 쌀밥과 국' : '잡곡밥과 국') : e === 2 ? '쌀밥과 여러 나물' : e === 3 ? '쌀밥과 반찬' : '여러 나라 음식']; }
   someone() { const L = this.W.P.filter(p => p.b === -1 && p.st !== 'out'), f = L.filter(p => p.fresh && this.W.t - p.fresh < 40), w = L.filter(p => p.st === 'go'); const A = f.length ? f : w.length ? w : L; return A[Math.floor(Math.random() * A.length)]; }
   /* 오래 손대지 않으면 천천히 돌아본다 */
   tour() { const c = this.cam; c.shotT = 24; if (this.mode === 'follow') { this.shot('follow'); return; } if (this.mode === 'all') { c.drift = .012; return; } }
@@ -3915,22 +4134,22 @@ class Show {
   }
   names() {
     const v = this.view, n = v.now, box = $('tags'), a = 1 - sm(45, 60, n.d), B = v.bodies; if (a <= .02 || document.body.classList.contains('bare')) { if (this.tagOn) { box.style.display = 'none'; this.tagOn = 0; } return; } if (!this.tagOn) { box.style.display = ''; this.tagOn = 1; } box.style.opacity = a.toFixed(2);
-    const L = this.tl || (this.tl = []), P = this.tv || (this.tv = new THREE.Vector3()), W = v.sw, H = v.sh, cam = v.gfx.cam; L.length = 0; for (const p of this.W.P) { if (p.b < -1) continue; const b = B.at(p.id); if (!b) continue; const h = b.sc ? b.sc.h : 1, top = 1.76 * h + .12 - (p.pose === 'sit' || p.pose === 'squat' || p.pose === 'plant' || p.pose === 'wash' ? .62 : 0) + (p.dong && p.st === 'go' ? .3 : 0); P.set(b.x, (b.y || 0) + (b.gy || 0) + top, b.z).project(cam); if (P.z > 1 || Math.abs(P.x) > 1.02 || P.y < -1.06) continue; const x = (P.x * .5 + .5) * W, y0 = (.5 - P.y * .5) * H; let y = y0; if (y0 < 30) { P.set(b.x, (b.y || 0) + (b.gy || 0) + .5 * h, b.z).project(cam); if (P.y > 1) continue; y = 30; } if (!((this.nf = (this.nf || 0) + 1) % 7) || p._hd === undefined) p._hd = this.hid(b.x, (b.y || 0) + (b.gy || 0) + 1.4 * h, b.z, x, y); if (p._hd && p.id !== this.sel) continue; L.push({ p, x, y, d: p.id === this.sel ? -1 : (x - W / 2) * (x - W / 2) + (y - H / 2) * (y - H / 2) - (this.shownT && this.shownT.has(p.id) ? 6000 : 0) }); } L.sort((q, r) => q.d - r.d);
+    const L = this.tl || (this.tl = []), P = this.tv || (this.tv = new THREE.Vector3()), W = v.sw, H = v.sh, cam = v.gfx.cam; L.length = 0; for (const p of this.W.P) { if (p.b < -1) continue; const b = B.at(p.id); if (!b) continue; const h = b.sc ? b.sc.h : 1, top = 1.76 * h + .12 - (p.pose === 'sit' || p.pose === 'squat' || p.pose === 'plant' || p.pose === 'wash' ? .62 : 0) + (p.dong && p.st === 'go' ? .3 : 0); P.set(b.x, (b.y || 0) + (b.gy || 0) + top, b.z).project(cam); if (P.z > 1 || Math.abs(P.x) > 1.02 || P.y < -1.06 || v.fp && Math.hypot(b.x - v.fp.x, b.z - v.fp.z) > 24) continue; const x = (P.x * .5 + .5) * W, y0 = (.5 - P.y * .5) * H; let y = y0; if (y0 < 30) { P.set(b.x, (b.y || 0) + (b.gy || 0) + .5 * h, b.z).project(cam); if (P.y > 1) continue; y = 30; } if (!((this.nf = (this.nf || 0) + 1) % 7) || p._hd === undefined) p._hd = this.hid(b.x, (b.y || 0) + (b.gy || 0) + 1.4 * h, b.z, x, y); if (p._hd && p.id !== this.sel) continue; L.push({ p, x, y, d: p.id === this.sel ? -1 : (x - W / 2) * (x - W / 2) + (y - H / 2) * (y - H / 2) - (this.shownT && this.shownT.has(p.id) ? 6000 : 0) }); } L.sort((q, r) => q.d - r.d);
     const fs = W < 600 ? 13 : 16, used = this.solid(), T = this.tags, max = 80, S = new Set(); let k = 0; for (const q of L) { if (k >= max) break; const w = this.tw(q.p.name, fs) + 12, hh = fs + 8; let y = q.y - 4, ok = 0; for (let j = 0; j < 3 && !ok; j++) { ok = 1; const x0 = q.x - w / 2, y0 = y - hh; for (const u of used) if (x0 < u[2] && x0 + w > u[0] && y0 < u[3] && y0 + hh > u[1]) { ok = 0; break; } if (!ok) y -= hh + 1; } if (!ok) continue; used.push([q.x - w / 2, y - hh, q.x + w / 2, y]); let e = T[k]; if (!e) { e = T[k] = document.createElement('span'); box.appendChild(e); } if (e._n !== q.p.name) { e.textContent = e._n = q.p.name; } const c = q.p.id === this.sel ? 'sel' : q.p.fresh && this.W.t - q.p.fresh < 60 ? 'new' : ''; if (e._c !== c) e.className = e._c = c; e.style.transform = `translate(${q.x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; if (e._h) { e.style.display = ''; e._h = 0; } S.add(q.p.id); k++; } for (let i = k; i < T.length; i++) if (!T[i]._h) { T[i].style.display = 'none'; T[i]._h = 1; } this.shownT = S; this.tagN = [k, L.length];
   }
   tw(s, fs) { const M = this.wm || (this.wm = new Map()), k = s + fs; let w = M.get(k); if (w === undefined) { const c = this.cx || (this.cx = document.createElement('canvas').getContext('2d')); c.font = `700 ${fs}px ${getComputedStyle(document.body).fontFamily}`; w = c.measureText(s).width; M.set(k, w); } return w; }
 
   /* ───── 단추 ───── */
   ui() {
-    for (const b of document.querySelectorAll('#views button')) b.onclick = () => this.shot(b.dataset.v); $('cX').onclick = () => this.choose(null); $('fold').onclick = () => { const f = $('panel').classList.toggle('fold'); $('fold').textContent = f ? '펼치기' : '접기'; $('fold').setAttribute('aria-expanded', String(!f)); this.solidT = 0; }; $('cFol').onclick = () => { const e = this.W.P.find(p => p.id === this.sel); if (!e) return; if (this.cam.fol === e.id) { this.cam.fol = 0; this.setMode(''); } else { this.setMode('follow'); this.cam.follow(e, { d: 13, tilt: .42 }); } this.card(); }; $('hide').onclick = () => this.bare(1);
-    window.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyH') this.bare(); else if (e.key === '1') this.shot('near'); else if (e.key === '2') this.shot('all'); else if (e.key === '3') this.shot('follow'); else if (e.key === 'Escape') { this.choose(null); this.bare(0); } }); this.canvas.addEventListener('pointerdown', () => { if (document.body.classList.contains('bare') && this.touchBare) { this.bare(0); } }); window.addEventListener('resize', () => { this.view.resize(); }); if (this.canvas.focus) this.canvas.focus({ preventScroll: true });
+    for (const b of document.querySelectorAll('#views button')) b.onclick = () => this.shot(b.dataset.v); $('cX').onclick = () => this.choose(null); $('fold').onclick = () => { const f = $('panel').classList.toggle('fold'); $('fold').textContent = f ? '펼치기' : '접기'; $('fold').setAttribute('aria-expanded', String(!f)); this.solidT = 0; }; $('cFol').onclick = () => { const e = this.W.P.find(p => p.id === this.sel); if (!e) return; if (this.cam.fol === e.id) { this.cam.fol = 0; this.setMode(''); } else { this.view.eyes.leave(); this.setMode('follow'); this.cam.follow(e, { d: 13, tilt: .42 }); } this.card(); }; $('hide').onclick = () => this.bare(1); $('show').onclick = () => this.bare(0); this.stick();
+    window.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyH') this.bare(undefined, 1); else if (e.key === '1') this.shot('near'); else if (e.key === '2') this.shot('all'); else if (e.key === '3') this.shot('follow'); else if (e.key === '4') this.shot('walk'); else if (e.key === 'Escape') { if (document.body.classList.contains('bare')) this.bare(0); else if (this.view.eyes.active) this.shot('near'); else this.choose(null); } }); window.addEventListener('resize', () => { this.view.resize(); }); if (this.canvas.focus) this.canvas.focus({ preventScroll: true });
   }
-  bare(v) { const b = document.body.classList, on = v === undefined ? !b.contains('bare') : !!v; b.toggle('bare', on); this.touchBare = 0; if (on && navigator.maxTouchPoints > 0) setTimeout(() => { this.touchBare = 1; }, 400); this.card(); }
+  /* 단추로 숨기면 구석에 「글자 보이기」가 남고, H로 숨기면(영상 녹화용) 그것까지 모두 사라진다 */
+  bare(v, all) { const b = document.body.classList, on = v === undefined ? !b.contains('bare') : !!v; b.toggle('bare', on); b.toggle('clean', on && !!all); this.solidT = 0; this.canvas.focus({ preventScroll: true }); this.card(); }
 }
 Z.STEP_NAMES = { well: '우물', store: '곡식 창고', field: '밭', fence: '나무 울타리', watch: '망루', choga: '초가 마을', mill: '물레방아', smith: '대장간', seodang: '서당', bridge: '돌다리', market: '장터', giwa: '기와 마을', gwana: '관아', stone: '돌길', yakbang: '약방', station: '기차역', brick: '벽돌집 마을', school: '학교', power: '전깃불', eup: '읍사무소', hospital: '병원', factory: '공장', apt: '아파트', mall: '백화점', office: '사무실 빌딩', subway: '지하철역', tower: '고층 빌딩', finish: '전망탑' };
 window.addEventListener('DOMContentLoaded', () => { const s = Z.show = new Show(); if (!window.THREE) { s.fail(); return; } s.start(); });
 })(window.Z = window.Z || {});
-
 </script>
 </body>
 </html>
